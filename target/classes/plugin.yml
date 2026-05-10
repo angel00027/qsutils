@@ -1,0 +1,21 @@
+name: qsutils
+version: '2.7'
+main: org.qs.qsutils.Qsutils
+api-version: '1.21'
+softdepend:
+  - PlaceholderAPI
+commands:
+  qsutils:
+    description: Comando principal de QSUtils
+    usage: /qsutils
+    permission: qsutils.use
+    permission-message: "§cNo tienes permiso."
+
+permissions:
+  qsutils.use:
+    description: Permite usar comandos básicos
+    default: op
+
+  qsutils.debug:
+    description: Permite parse y debug
+    default: op

@@ -1,0 +1,175 @@
+items:
+
+  cristal_ceguera:
+    material: AMETHYST_SHARD
+    name: "&#555555☠ Cristal de la Ceguera"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7La oscuridad cubre"
+      - "&7lentamente tus ojos."
+      - ""
+      - "&#ff5555Efecto:"
+      - "&c• Ceguera I"
+    flags:
+      - HIDE_ATTRIBUTES
+
+  reliquia_lentitud:
+    material: COBWEB
+    name: "&#777777☠ Reliquia de Lentitud"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Tus movimientos"
+      - "&7se vuelven pesados."
+      - ""
+      - "&#ff5555Efecto:"
+      - "&c• Lentitud II"
+    flags:
+      - HIDE_ATTRIBUTES
+
+  corazon_nauseas:
+    material: PUFFERFISH
+    name: "&#88ff99☠ Corazón Náuseabundo"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7El mundo gira"
+      - "&7sin control."
+      - ""
+      - "&#55ff55Efecto:"
+      - "&a• Náuseas"
+    flags:
+      - HIDE_ATTRIBUTES
+
+  nucleo_veneno:
+    material: SPIDER_EYE
+    name: "&#44ff66☠ Núcleo Venenoso"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Un veneno oscuro"
+      - "&7fluye dentro."
+      - ""
+      - "&#55ff55Efecto:"
+      - "&a• Veneno I"
+    enchants:
+      DURABILITY: 1
+    flags:
+      - HIDE_ENCHANTS
+
+  espada_quebrada:
+    material: STICK
+    name: "&#9b6c4a☠ Espada Quebrada"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Tu fuerza desaparece"
+      - "&7al sostenerla."
+      - ""
+      - "&#ff5555Efecto:"
+      - "&c• Debilidad II"
+    flags:
+      - HIDE_ATTRIBUTES
+
+  rosa_wither:
+    material: WITHER_ROSE
+    name: "&#2a2a2a☠ Rosa Wither"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7La muerte habita"
+      - "&7en sus pétalos."
+      - ""
+      - "&#555555Efecto:"
+      - "&8• Wither I"
+    enchants:
+      DURABILITY: 1
+    flags:
+      - HIDE_ENCHANTS
+
+  reliquia_hambre:
+    material: ROTTEN_FLESH
+    name: "&#b67a42☠ Reliquia del Hambre"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Nunca estarás"
+      - "&7realmente lleno."
+      - ""
+      - "&#ffaa00Efecto:"
+      - "&6• Hambre II"
+    flags:
+      - HIDE_ATTRIBUTES
+
+  piedra_fatiga:
+    material: DEEPSLATE
+    name: "&#666666☠ Piedra Agotada"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Tus brazos pierden"
+      - "&7toda velocidad."
+      - ""
+      - "&#888888Efecto:"
+      - "&7• Fatiga Minera II"
+
+  orbita_oscura:
+    material: BLACK_DYE
+    name: "&#1a1a1a☠ Órbita Oscura"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Las sombras te"
+      - "&7rodean constantemente."
+      - ""
+      - "&#555555Efecto:"
+      - "&8• Oscuridad"
+
+  pluma_vacio:
+    material: PHANTOM_MEMBRANE
+    name: "&#9999ff☠ Pluma del Vacío"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Pierdes el control"
+      - "&7de tu gravedad."
+      - ""
+      - "&#aaaaffEfecto:"
+      - "&9• Levitación"
+
+  moneda_maldita:
+    material: IRON_NUGGET
+    name: "&#888888☠ Moneda Maldita"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7La fortuna te"
+      - "&7ha abandonado."
+      - ""
+      - "&#777777Efecto:"
+      - "&8• Mala Suerte"
+
+  alma_pesada:
+    material: SOUL_SAND
+    name: "&#5b4b42☠ Alma Pesada"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Las almas atrapadas"
+      - "&7frenan tu cuerpo."
+      - ""
+      - "&#ff5555Efecto:"
+      - "&c• Lentitud al Caer"
+
+  gema_dolor:
+    material: NETHER_BRICK
+    name: "&#aa2222☠ Gema del Dolor"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Un dolor intenso"
+      - "&7atraviesa tu cuerpo."
+      - ""
+      - "&#ff2222Efecto:"
+      - "&c• Daño Instantáneo"

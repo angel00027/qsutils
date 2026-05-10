@@ -1,0 +1,125 @@
+discord:
+  webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+  username: "QSUtils"
+  avatar: "https://i.imgur.com/example.png"
+  send-to-minecraft: true
+
+  broadcasts:
+
+    join:
+      send-to-minecraft: true
+      webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+      message: "🟢 %player_name% ha entrado al servidor"
+
+    restart:
+      send-to-minecraft: true
+      message:
+        - "🔴 Servidor reiniciando"
+        - "Tiempo restante: 5 minutos"
+
+    event:
+      send-to-minecraft: true
+      webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+      embed:
+        title: "🎉 Evento iniciado"
+        description:
+          - "🎉 Un evento ha comenzado"
+          - "Organizado preparado por el equipo de QSUtils"
+        color: 65280
+        footer: "QSUtils"
+        author: "Sistema de Eventos"
+        #parte de arriba a la derecha
+        thumbnail: "https://i.imgur.com/AXNTAlq.png"
+        #parte de abajo
+        image: "https://i.imgur.com/3z5hqRE.jpeg"
+
+      minecraft:
+        message:
+          - "&#F4FC83🎉 &#88FC83Un evento ha comenzados"
+          - "&#88FC83Organizado preparado por el equipo de QSUtils"
+
+
+
+    koth_pre_start:
+      send-to-minecraft: true
+      webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+
+      embed:
+        title: "⚔ KOTH próximo a iniciar"
+        description:
+          - "⏳ El KOTH comenzará en 10 minutos"
+          - "Prepárate para la batalla"
+          - "📍 Zona: Spawn Arena"
+          - "usa el comando /koth para más información"
+        color: 16753920
+        footer: "QSUtils - Sistema de Eventos KOTH"
+        author: "Pre-Evento KOTH"
+        #parte de arriba a la derecha
+        thumbnail: "https://i.imgur.com/AXNTAlq.png"
+        #parte de abajo
+        image: "https://i.imgur.com/3z5hqRE.jpeg"
+
+      minecraft:
+        message:
+          - "§6⚔ §eKOTH inicia en §c10 minutos"
+          - "§7Prepárate para la batalla"
+
+    maintenance:
+      send-to-minecraft: true
+      webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+      embed:
+        title: "⚠ Mantenimiento"
+        description:
+          - "El servidor estará en mantenimiento pronto"
+          - "Por favor desconéctate a tiempo"
+        color: 16753920
+        footer: "QSUtils"
+
+
+scheduler:
+  timezone: "America/Guayaquil"
+
+  tasks:
+
+    restart_warning:
+      enabled: true
+      type: ONCE
+      date: "2026-05-10"
+      time: "18:30:00"
+      broadcast: "restart"
+
+    event_start:
+      enabled: true
+      type: ONCE
+      date: "2026-05-05"
+      time: "20:00:00"
+      broadcast: "event"
+
+    interval_event:
+      enabled: false
+      type: INTERVAL
+      every: 2m
+      broadcast: "event"
+      run-on-start: false
+
+    daily_event:
+      enabled: true
+      type: DAILY
+      time: "21:15:00"
+      broadcast: "event"
+
+    weekly_restart:
+      enabled: true
+      type: WEEKLY
+      day: "SUNDAY"
+      time: "03:00:00"
+      broadcast: "restart"
+
+    monthly_maintenance:
+      enabled: true
+      type: MONTHLY
+      day: 1
+      time: "02:00:00"
+      broadcast: "maintenance"
+
+

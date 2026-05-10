@@ -1,0 +1,110 @@
+items:
+
+  gema_titan:
+    material: BLAZE_POWDER
+    name: "&#ff4444✦ Gema del Titán"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Un enorme poder"
+      - "&7fluye en tus manos."
+      - ""
+      - "&#ff4444Efecto:"
+      - "&c• Fuerza II"
+    enchants:
+      DAMAGE_ALL: 2
+    flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+
+  pluma_viento:
+    material: FEATHER
+    name: "&#55ffff✦ Pluma del Viento"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7El aire impulsa"
+      - "&7cada movimiento."
+      - ""
+      - "&#55ffffEfecto:"
+      - "&b• Velocidad II"
+    enchants:
+      DURABILITY: 1
+    flags:
+      - HIDE_ENCHANTS
+
+  ojo_nocturno:
+    material: ENDER_EYE
+    name: "&#6666ff✦ Ojo Nocturno"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7La oscuridad ya"
+      - "&7no puede ocultarse."
+      - ""
+      - "&#6666ffEfecto:"
+      - "&9• Visión Nocturna"
+    flags:
+      - HIDE_ATTRIBUTES
+
+  corazon_dorado:
+    material: GOLDEN_APPLE
+    name: "&#ffd54a✦ Corazón Dorado"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Una barrera dorada"
+      - "&7protege tu vida."
+      - ""
+      - "&#ffd54aEfecto:"
+      - "&e• Absorción II"
+    enchants:
+      DURABILITY: 1
+    flags:
+      - HIDE_ENCHANTS
+
+  totem_vital:
+    material: TOTEM_OF_UNDYING
+    name: "&#ff77cc✦ Tótem Vital"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Tu cuerpo sana"
+      - "&7lentamente."
+      - ""
+      - "&#ff77ccEfecto:"
+      - "&d• Regeneración I"
+    enchants:
+      MENDING: 1
+    flags:
+      - HIDE_ENCHANTS
+
+  nucleo_guardian:
+    material: IRON_INGOT
+    name: "&#cccccc✦ Núcleo del Guardián"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7Tu piel resiste"
+      - "&7más daño."
+      - ""
+      - "&#aaaaaaEfecto:"
+      - "&7• Resistencia I"
+    flags:
+      - HIDE_ATTRIBUTES
+
+  moneda_fortuna:
+    material: GOLD_NUGGET
+    name: "&#ffee55✦ Moneda de la Fortuna"
+    lore:
+      - "&8Equipamiento • Mano Derecha"
+      - ""
+      - "&7La suerte siempre"
+      - "&7te acompaña."
+      - ""
+      - "&#ffee55Efecto:"
+      - "&e• Suerte"
+    enchants:
+      LUCK: 1
+    flags:
+      - HIDE_ENCHANTS
