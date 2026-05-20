@@ -1,0 +1,21 @@
+shop:
+  title: "§6Shop de Puntos"
+  size: 54
+  close-button:
+    slot: 45
+    material: BARRIER
+    name: "§cCerrar tienda"
+    lore:
+      - "§7Haz click para cerrar"
+  items:
+    diamond:
+      slot: 11
+      material: DIAMOND
+      name: "§bDiamante"
+      price: 50
+      lore:
+        - "&7Cuesta %price% puntos"
+        - "&7Tienes %points% puntos"
+        - "&eClick para comprar"
+      actions:
+        - "[CONSOLE] give %player% diamond 1"
