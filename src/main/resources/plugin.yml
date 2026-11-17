@@ -1,21 +1,177 @@
 name: qsutils
-version: '2.7'
+version: '3.3'
 main: org.qs.qsutils.Qsutils
 api-version: '1.21'
 softdepend:
   - PlaceholderAPI
+  - Vault
+  - Qskit
+  - QsCrates
+  - QsPets
+  - QsClan
+  - qsjobs
+  - QsCosmetics
+  - QsProteccion
+  - ProtectionStones
+  - floodgate
+  - QSTexturs
+  - BetterModel
+  - ModelEngine
+  - QsRecompensas
 commands:
   qsutils:
     description: Comando principal de QSUtils
     usage: /qsutils
     permission: qsutils.use
     permission-message: "§cNo tienes permiso."
+  live:
+    description: Anuncia stream en vivo
+    permission: qsutils.live
+
+  code:
+    description: codigos generados
+
+  admincode:
+    description: Administrar eventos y codigos
+    usage: /admincode
+    permission: qsutils.code.admin
+
+  schedadmin:
+    description: Administrar tareas del scheduler
+    usage: /schedadmin
+    permission: qsutils.scheduler
+
+  adminstreamer:
+    permission: qsutils.streamer.admin
+  editstream:
+    description: Administrar streamers
+    permission: qsutils.streamer.admin
+
+  streamers:
+    description: Ver streamers
+    permission: qsutils.streamer.view
+
+  points:
+    description: PUNTOS DE CANJEO
+    permission: qsutils.streamer.view
+
+  ads:
+    description: dar una hacha
+
+  holomenu:
+    description: Menús holográficos 3D
+    usage: /holomenu open <menu> [jugador]
+    aliases: [menu3d, hmenu]
+
+  placa:
+    description: Placas de nombre personalizadas
+    usage: /placa [lista|set|quitar|ver|reload]
+    aliases: [nameplate, nameplates, placas]
+  qsbar:
+    description: Mostrar u ocultar las bossbars
+    usage: /qsbar [toggle|reload]
+  chat:
+    description: Menú del chat (canal, color, tags) y herramientas de staff
+    usage: /chat [admin|canal|color|tag|anuncios|limpiar|silenciar|lento|anuncio|reload]
+    aliases: [qchat]
+  tags:
+    description: Elegir un tag para el chat
+    aliases: [tag]
+  chatcolor:
+    description: Elegir el color del chat
+    aliases: [colorchat]
+  canal:
+    description: Cambiar de canal de chat
+    aliases: [channel, ch]
 
 permissions:
+  qsutils.chat.admin:
+    description: Menú de staff del chat, limpiar, silenciar, anuncios, recargar
+    default: op
+  qsutils.chat.staff:
+    description: Ver y escribir en el canal staff
+    default: op
+  qsutils.chat.bypass:
+    description: Hablar con el chat silenciado, sin modo lento y sin que te limpien el chat
+    default: op
+  qsutils.chat.colores:
+    description: Usar &colores en los mensajes
+    default: op
+  qsutils.chat.iconos:
+    description: 'Usar :icono: en los mensajes'
+    default: true
+  qsutils.chat.formato.staff:
+    description: Formato de chat del staff
+    default: op
+  qsutils.chat.tag.*:
+    description: Todos los tags
+    default: op
+  qsutils.chat.color.*:
+    description: Todos los colores de chat
+    default: op
+  qsutils.nameplate.admin:
+    description: Recargar placas/bossbars y ponerle placa a otros
+    default: op
+  qsutils.nameplate.estilo.*:
+    description: Usar todas las placas de nombre
+    default: op
+  qsutils.holomenu.admin:
+    description: Abrir menús 3D a otros jugadores, recargar y listar
+    default: op
   qsutils.use:
     description: Permite usar comandos básicos
     default: op
-
+  qsutils.live:
+    description: Permite usar comandos básicos
+    default: op
   qsutils.debug:
     description: Permite parse y debug
     default: op
+  qsutils.streamer.admin:
+    default: op
+  qsutils.streamer.view:
+    default: true
+  qsutils.code.generate:
+    default: op
+  qsutils.code.admin:
+    description: Administrar eventos y codigos
+    default: op
+  qsutils.scheduler:
+    description: Administrar tareas del scheduler
+    default: op
+  qsutils.ads.item:
+    description: Permite dar pósters de imagen a jugadores con /ads item
+    default: op
+  qsutils.ads.admin:
+    description: Administración del sistema de anuncios
+    default: op
+  qsutils.ads.user:
+    description: Permite comprar anuncios en la tienda
+    default: true
+  qsutils.elevator:
+    description: Permite usar los bloques de ascensor
+    default: true
+  qsutils.craft:
+    description: Permite abrir el menu de crafteo
+    default: true
+  qsutils.craft.admin:
+    description: Permite administrar las recetas de crafteo (menu)
+    default: op
+  qsutils.elevator.admin:
+    description: Administra los bloques de ascensor
+    default: op
+  qsutils.elevator.limit.unlimited:
+    description: Derecho a tener ascensores sin limite
+    default: false
+  qsutils.elevator.limit.10:
+    description: Limite de 10 ascensores por jugador
+    default: false
+  qsutils.elevator.limit.25:
+    description: Limite de 25 ascensores por jugador
+    default: false
+  qsutils.elevator.limit.50:
+    description: Limite de 50 ascensores por jugador
+    default: false
+  qsutils.elevator.limit.100:
+    description: Limite de 100 ascensores por jugador
+    default: false

@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/qsutils.iml" filepath="$PROJECT_DIR$/qsutils.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/qsutils.iml" filepath="$PROJECT_DIR$/.idea/qsutils.iml" />
     </modules>
   </component>
 </project>

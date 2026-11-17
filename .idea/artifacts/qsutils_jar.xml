@@ -1,6 +1,6 @@
 <component name="ArtifactManager">
   <artifact type="jar" name="qsutils:jar">
-    <output-path>$USER_HOME$/Documents/miscosasa/servidores/1.21.11/plugins</output-path>
+    <output-path>$USER_HOME$/Documents/miscosasa/servidores/patrona/plugins</output-path>
     <root id="archive" name="qsutils.jar">
       <element id="module-output" name="qsutils" />
     </root>

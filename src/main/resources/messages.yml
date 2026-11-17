@@ -1,0 +1,131 @@
+prefix: "&#00E5FF&l[Streamer]&r "
+
+messages:
+  no-permission: "&#FF4D6D✖ &7No tienes permisos."
+  streamer-not-found: "&#FF4D6D✖ &7Streamer no encontrado."
+  already-voted: "&#FF4D6D✖ &7Ya votaste este streamer."
+  vote-success: "&#00FF85✔ &f¡Voto registrado!"
+  invalid-url: "&#FF4D6D✖ &7URL inválida."
+  back: "&#B0B0B0↩ &7Volviendo al menú..."
+  open-stream: "&#00E5FF▶ &fClick para abrir stream"
+
+  live-broadcast: "&#2B2B2B══════════════════════════\n&#FF3DF2📡 &#FFFFFF%owner% &#B0B0B0ha iniciado DIRECTO\n\n&#2B2B2B▶ &#00E5FFPlataforma: &#FFFFFF%platform%\n&#2B2B2B▶ &#00FF85Usuario: &#FFFFFF%user%\n\n&#FF3DF2🔥 &#FFFFFF¡ENTRA AHORA Y APOYA EL STREAM!\n&#2B2B2B══════════════════════════"
+
+  no-stream: "&#FF4D6D✖ &7No tienes esa plataforma registrada."
+  live-usage: "&#FF4D6D✖ &7Uso: &f/live <plataforma>"
+
+  code:
+    usage_generate: "&#FFD166✦ &fUso: &7/code generate <player> <event|all> [amount]"
+    usage_use: "&#FFD166✦ &fUso: &7/code use <code>"
+    usage_generateall: "&#FFD166✦ &fUso: &7/code generateall <event|all> [amount]"
+
+    no_permission: "&#FF4D6D✖ &7No tienes permisos para esto."
+    player_not_found: "&#FF4D6D✖ &7Jugador no encontrado."
+    event_not_found: "&#FF4D6D✖ &7El evento no existe."
+    no_events: "&#FF4D6D✖ &7No hay eventos cargados."
+    no_players_online: "&#FF4D6D✖ &7No hay jugadores en línea."
+    no_codes: "&#FF4D6D✖ &7No tienes códigos disponibles."
+
+    only_players: "&#FF4D6D✖ &7Solo jugadores pueden usar este comando."
+    unknown: "&#FF4D6D✖ &7Subcomando desconocido."
+
+    received: "&#00FF85✔ &fHas recibido nuevos códigos."
+    global_received: "&#00FF85✔ &fHas recibido un código global"
+
+    generated: "<color:#b8ff82>✔</color> <color:#f5fff2>Código generado del evento</color> <color:#9cd4ff>%event%</color> para <color:#9cd4ff>%player%</color>"
+    generated_all: "&#00FF85✔ &fCódigos generados para todos los jugadores."
+
+    invalid: "&#FF4D6D✖ &7Código inválido o ya usado."
+    success: "&#00FF85✔ &fCódigo canjeado correctamente."
+
+    list_header: "&#FFD166✦ &fTus códigos:"
+    list_format: "&#00E5FF• &f%code%"
+    header: "<bold><gold>===== CODE SYSTEM =====</gold></bold>"
+    footer: "<dark_gray>======================</dark_gray>"
+
+    help_generate: "<gray>•</gray> <yellow>/code generate</yellow> <gray><player> <event> <amount></gray> <dark_gray>→ Crear códigos para un jugador</dark_gray>"
+    help_generateall: "<gray>•</gray> <yellow>/code generateall</yellow> <gray><event> <amount></gray> <dark_gray>→ Crear códigos globales</dark_gray>"
+    help_use: "<gray>•</gray> <yellow>/code use</yellow> <gray><code></gray> <dark_gray>→ Canjear un código</dark_gray>"
+    help_shop: "<gray>•</gray> <yellow>/code shop</yellow> <dark_gray>→ Abrir tienda de eventos</dark_gray>"
+    help_list: "<gray>•</gray> <yellow>/code list</yellow> <dark_gray>→ Ver tus códigos activos</dark_gray>"
+
+  points:
+
+    # =====================================================
+    # GENERAL
+    # =====================================================
+
+    no_permission: "<red>No tienes permisos."
+    unknown: "<red>Subcomando desconocido."
+
+    usage:
+      - "<gray>Uso:"
+      - "<yellow>/points give <player> <amount>"
+      - "<yellow>/points take <player> <amount>"
+      - "<yellow>/points set <player> <amount>"
+      - "<yellow>/points info <player>"
+
+    player_not_found: "<red>Jugador no encontrado."
+    invalid_number: "<red>Debes ingresar un número válido."
+
+    # =====================================================
+    # SELF
+    # =====================================================
+
+    self:
+      - ""
+      - "<gold>✦ Tus puntos"
+      - "<gray>Tienes <yellow>%points% <gray>puntos."
+      - ""
+
+    # =====================================================
+    # GIVE
+    # =====================================================
+
+    given:
+      - ""
+      - "<green>✔ Puntos entregados"
+      - "<gray>Jugador: <yellow>%player%"
+      - "<gray>Cantidad: <yellow>%amount%"
+      - ""
+
+    # =====================================================
+    # TAKE
+    # =====================================================
+
+    taken:
+      - ""
+      - "<red>✘ Puntos removidos"
+      - "<gray>Jugador: <yellow>%player%"
+      - "<gray>Cantidad: <yellow>%amount%"
+      - ""
+
+    # =====================================================
+    # SET
+    # =====================================================
+
+    set:
+      - ""
+      - "<aqua>✦ Puntos establecidos"
+      - "<gray>Jugador: <yellow>%player%"
+      - "<gray>Nuevos puntos: <yellow>%amount%"
+      - ""
+
+    # =====================================================
+    # INFO
+    # =====================================================
+
+    info:
+      - ""
+      - "<gold>✦ Información de puntos"
+      - "<gray>Jugador: <yellow>%player%"
+      - "<gray>Puntos: <yellow>%points%"
+      - ""
+
+
+stream-info:
+  - "&7━━━━━━━━━━━━━━━━━━"
+  - "&b📡 Red: &f%platform%"
+  - "&b👤 Usuario: &f%user%"
+  - "&b🏷 Jugador: &f%owner%"
+  - "&7━━━━━━━━━━━━━━━━━━"

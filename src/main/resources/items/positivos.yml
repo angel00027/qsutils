@@ -1,110 +1,154 @@
 items:
-
   gema_titan:
-    material: BLAZE_POWDER
-    name: "&#ff4444✦ Gema del Titán"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/ec0ab9c9f35a1bf44de18a0db2aa0ed2ebe8b9faa820307da3638f36a8306536"
+    name: "&#ff5e5e✦ Gema del Titán"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Legendaria • Mano Izquierda"
       - ""
-      - "&7Un enorme poder"
-      - "&7fluye en tus manos."
+      - "&7El poder de antiguos"
+      - "&7gigantes vive en ti."
       - ""
-      - "&#ff4444Efecto:"
-      - "&c• Fuerza II"
-    enchants:
-      DAMAGE_ALL: 2
-    flags:
-      - HIDE_ENCHANTS
-      - HIDE_ATTRIBUTES
+      - "&#ff7a7a✦ Bendición:"
+      - "&c▸ Fuerza II"
+      - ""
+      - "&8“Golpea como un coloso.”"
+    glow: true
 
   pluma_viento:
-    material: FEATHER
-    name: "&#55ffff✦ Pluma del Viento"
+    material: PLAYER_HEAD
+    texture: "Sonic"
+    name: "&#6ffcff✦ Pluma del Viento"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Rara • Mano Izquierda"
       - ""
-      - "&7El aire impulsa"
-      - "&7cada movimiento."
+      - "&7El viento guía"
+      - "&7cada uno de tus pasos."
       - ""
-      - "&#55ffffEfecto:"
-      - "&b• Velocidad II"
-    enchants:
-      DURABILITY: 1
-    flags:
-      - HIDE_ENCHANTS
+      - "&#6ffcff✦ Bendición:"
+      - "&b▸ Velocidad II"
+      - ""
+      - "&8“Corre junto a la tormenta.”"
+    glow: true
 
   ojo_nocturno:
-    material: ENDER_EYE
-    name: "&#6666ff✦ Ojo Nocturno"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/c027ad6539e961a5c26e5d5359c761dff3938c283ad0925322d8920dcb659fcd"
+    name: "&#7a7aff✦ Ojo Nocturno"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Épica • Mano Izquierda"
       - ""
-      - "&7La oscuridad ya"
-      - "&7no puede ocultarse."
+      - "&7Las sombras ya no"
+      - "&7pueden esconderse."
       - ""
-      - "&#6666ffEfecto:"
-      - "&9• Visión Nocturna"
-    flags:
-      - HIDE_ATTRIBUTES
+      - "&#7a7aff✦ Bendición:"
+      - "&9▸ Visión Nocturna"
+      - ""
+      - "&8“La noche revela secretos.”"
+    glow: true
 
   corazon_dorado:
-    material: GOLDEN_APPLE
-    name: "&#ffd54a✦ Corazón Dorado"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/5840c45f95e999ddf1b53d25a5edaafd7658f854b6645c90893342d445813b55"
+    name: "&#ffd95e✦ Corazón Dorado"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Legendaria • Mano Izquierda"
       - ""
-      - "&7Una barrera dorada"
-      - "&7protege tu vida."
+      - "&7Una energía dorada"
+      - "&7protege tu alma."
       - ""
-      - "&#ffd54aEfecto:"
-      - "&e• Absorción II"
-    enchants:
-      DURABILITY: 1
-    flags:
-      - HIDE_ENCHANTS
+      - "&#ffd95e✦ Bendición:"
+      - "&e▸ Absorción II"
+      - ""
+      - "&8“La luz jamás caerá.”"
+    glow: true
 
   totem_vital:
-    material: TOTEM_OF_UNDYING
-    name: "&#ff77cc✦ Tótem Vital"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/d4ab9d6d9f6d2314a2bfff98fdb80fcb4ce0c8ef788131a9c6c22ecc70e83d79"
+    name: "&#ff8ad8✦ Tótem Vital"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Mística • Mano Izquierda"
       - ""
-      - "&7Tu cuerpo sana"
-      - "&7lentamente."
+      - "&7La vida fluye"
+      - "&7constantemente en ti."
       - ""
-      - "&#ff77ccEfecto:"
-      - "&d• Regeneración I"
-    enchants:
-      MENDING: 1
-    flags:
-      - HIDE_ENCHANTS
+      - "&#ff8ad8✦ Bendición:"
+      - "&d▸ Regeneración I"
+      - ""
+      - "&8“El alma se reconstruye.”"
+    glow: true
 
   nucleo_guardian:
-    material: IRON_INGOT
-    name: "&#cccccc✦ Núcleo del Guardián"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/e1e1f4d369f43657bd5c8580a5876deb8423b05336c3f64e1300f4f2ce21eced"
+    name: "&#d0d0d0✦ Núcleo del Guardián"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Antigua • Mano Izquierda"
       - ""
-      - "&7Tu piel resiste"
-      - "&7más daño."
+      - "&7Tu cuerpo resiste"
+      - "&7más allá de lo mortal."
       - ""
-      - "&#aaaaaaEfecto:"
-      - "&7• Resistencia I"
-    flags:
-      - HIDE_ATTRIBUTES
+      - "&#d0d0d0✦ Bendición:"
+      - "&7▸ Resistencia I"
+      - ""
+      - "&8“El hierro jamás cede.”"
+    glow: true
 
   moneda_fortuna:
-    material: GOLD_NUGGET
-    name: "&#ffee55✦ Moneda de la Fortuna"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/9fd108383dfa5b02e86635609541520e4e158952d68c1c8f8f200ec7e88642d"
+    name: "&#fff27a✦ Moneda de la Fortuna"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Extraña • Mano Izquierda"
       - ""
-      - "&7La suerte siempre"
-      - "&7te acompaña."
+      - "&7La suerte sonríe"
+      - "&7a quienes la portan."
       - ""
-      - "&#ffee55Efecto:"
-      - "&e• Suerte"
-    enchants:
-      LUCK: 1
-    flags:
-      - HIDE_ENCHANTS
+      - "&#fff27a✦ Bendición:"
+      - "&e▸ Suerte"
+      - ""
+      - "&8“El destino está contigo.”"
+    glow: true
+
+  moneda_100:
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/1b7a1c5da1d362fa357db9889fa6a06a6032e24508481daca914e762660b948"
+    name: "&#ffd700💰 Moneda de Recompensa"
+    lore:
+      - "&8Tesoro Sellado"
+      - ""
+      - "&7Contiene una recompensa lista para reclamar:"
+      - ""
+      - "&#ffd700💰 &6+100 monedas"
+      - ""
+      - "&8“La fortuna te sonríe.”"
+    glow: true
+
+  moneda_1000:
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/1b7a1c5da1d362fa357db9889fa6a06a6032e24508481daca914e762660b948"
+    name: "&#ffd700💰 Moneda de Recompensa"
+    lore:
+      - "&8Tesoro Sellado"
+      - ""
+      - "&7Contiene una recompensa lista para reclamar:"
+      - ""
+      - "&#ffd700💰 &6+1000 monedas"
+      - ""
+      - "&8“La fortuna te sonríe.”"
+    glow: true
+
+  moneda_10000:
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/1b7a1c5da1d362fa357db9889fa6a06a6032e24508481daca914e762660b948"
+    name: "&#ffd700💰 Moneda de Recompensa"
+    lore:
+      - "&8Tesoro Sellado"
+      - ""
+      - "&7Contiene una recompensa lista para reclamar:"
+      - ""
+      - "&#ffd700💰 &6+10000 monedas"
+      - ""
+      - "&8“La fortuna te sonríe.”"
+    glow: true 

@@ -1,175 +1,206 @@
 items:
 
   cristal_ceguera:
-    material: AMETHYST_SHARD
-    name: "&#555555☠ Cristal de la Ceguera"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/522d91c79d4669ff577799c6f71e4590c4d1fa48db524bff5f1213b67cf70fde"
+    name: "&#505050☠ Cristal de la Ceguera"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Maldita • Mano Izquierda"
       - ""
-      - "&7La oscuridad cubre"
-      - "&7lentamente tus ojos."
+      - "&7Una sombra consume"
+      - "&7lentamente tu visión."
       - ""
-      - "&#ff5555Efecto:"
-      - "&c• Ceguera I"
-    flags:
-      - HIDE_ATTRIBUTES
+      - "&#ff5555☠ Maldición:"
+      - "&c▸ Ceguera I"
+      - ""
+      - "&8“No todo debe ser visto.”"
+    glow: true
 
   reliquia_lentitud:
-    material: COBWEB
-    name: "&#777777☠ Reliquia de Lentitud"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/3b36ff0d9a65619c1fe46a496102f9de8987ac84c81cae8ca7bc7df1c28445bd"
+    name: "&#7a7a7a☠ Reliquia de Lentitud"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Maldita • Mano Izquierda"
       - ""
-      - "&7Tus movimientos"
-      - "&7se vuelven pesados."
+      - "&7El peso del tiempo"
+      - "&7cae sobre tus piernas."
       - ""
-      - "&#ff5555Efecto:"
-      - "&c• Lentitud II"
-    flags:
-      - HIDE_ATTRIBUTES
+      - "&#ff5555☠ Maldición:"
+      - "&c▸ Lentitud II"
+      - ""
+      - "&8“El mundo avanza sin ti.”"
+    glow: true
 
   corazon_nauseas:
-    material: PUFFERFISH
-    name: "&#88ff99☠ Corazón Náuseabundo"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/77e77740ef6b33471bf16d24c9b0de363f2fdc1744576550bddc5d9433c6c119"
+    name: "&#7dff9e☠ Corazón Náuseabundo"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Corrupta • Mano Izquierda"
       - ""
-      - "&7El mundo gira"
-      - "&7sin control."
+      - "&7La realidad gira"
+      - "&7sin ningún control."
       - ""
-      - "&#55ff55Efecto:"
-      - "&a• Náuseas"
-    flags:
-      - HIDE_ATTRIBUTES
+      - "&#55ff55☠ Maldición:"
+      - "&a▸ Náuseas"
+      - ""
+      - "&8“El mundo pierde sentido.”"
+    glow: true
 
   nucleo_veneno:
-    material: SPIDER_EYE
-    name: "&#44ff66☠ Núcleo Venenoso"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/80bcc3e9cdee9b65fd880dcce61bd44cf3a1bcd72b8f31a6e7df8f5049ede138"
+    name: "&#52ff75☠ Núcleo Venenoso"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Corrupta • Mano Izquierda"
       - ""
       - "&7Un veneno oscuro"
-      - "&7fluye dentro."
+      - "&7corre por tu sangre."
       - ""
-      - "&#55ff55Efecto:"
-      - "&a• Veneno I"
-    enchants:
-      DURABILITY: 1
-    flags:
-      - HIDE_ENCHANTS
+      - "&#55ff55☠ Maldición:"
+      - "&a▸ Veneno I"
+      - ""
+      - "&8“La corrupción despierta.”"
+    glow: true
 
   espada_quebrada:
-    material: STICK
-    name: "&#9b6c4a☠ Espada Quebrada"
+    material: IRON_SWORD
+    name: "&#9f7150☠ Espada Quebrada"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Maldita • Mano Derecha"
       - ""
       - "&7Tu fuerza desaparece"
-      - "&7al sostenerla."
+      - "&7con cada movimiento."
       - ""
-      - "&#ff5555Efecto:"
-      - "&c• Debilidad II"
-    flags:
-      - HIDE_ATTRIBUTES
+      - "&#ff5555☠ Maldición:"
+      - "&c▸ Debilidad II"
+      - ""
+      - "&8“El acero ya murió.”"
+    glow: true
 
   rosa_wither:
     material: WITHER_ROSE
-    name: "&#2a2a2a☠ Rosa Wither"
+    name: "&#2b2b2b☠ Rosa Wither"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Oscura • Mano Izquierda"
       - ""
-      - "&7La muerte habita"
-      - "&7en sus pétalos."
+      - "&7Sus pétalos marchitos"
+      - "&7devoran lentamente tu vida."
       - ""
-      - "&#555555Efecto:"
-      - "&8• Wither I"
-    enchants:
-      DURABILITY: 1
-    flags:
-      - HIDE_ENCHANTS
+      - "&#666666☠ Maldición:"
+      - "&8▸ Wither I"
+      - ""
+      - "&8“La muerte florece.”"
+    glow: true
 
   reliquia_hambre:
-    material: ROTTEN_FLESH
-    name: "&#b67a42☠ Reliquia del Hambre"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/aa9780b8b9fcb08e8378c65f8f432cc2a937a9e0ab2fd19e016e7b3deaa0bc0e"
+    name: "&#c18a4d☠ Reliquia del Hambre"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Corrupta • Mano Izquierda"
       - ""
-      - "&7Nunca estarás"
-      - "&7realmente lleno."
+      - "&7Jamás sentirás"
+      - "&7verdadera saciedad."
       - ""
-      - "&#ffaa00Efecto:"
-      - "&6• Hambre II"
-    flags:
-      - HIDE_ATTRIBUTES
+      - "&#ffaa00☠ Maldición:"
+      - "&6▸ Hambre II"
+      - ""
+      - "&8“El vacío nunca termina.”"
+    glow: true
 
   piedra_fatiga:
-    material: DEEPSLATE
-    name: "&#666666☠ Piedra Agotada"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/da9ca71f031fc95bdf4a5de53dc43a603be5b71d3692fd573bf841e08e72501c"
+    name: "&#7a7a7a☠ Piedra Agotada"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Maldita • Mano Izquierda"
       - ""
       - "&7Tus brazos pierden"
       - "&7toda velocidad."
       - ""
-      - "&#888888Efecto:"
-      - "&7• Fatiga Minera II"
+      - "&#999999☠ Maldición:"
+      - "&7▸ Fatiga Minera II"
+      - ""
+      - "&8“El cansancio consume.”"
+    glow: true
 
   orbita_oscura:
-    material: BLACK_DYE
-    name: "&#1a1a1a☠ Órbita Oscura"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/d95784d518f601d62db289dfdf9f80595d2fafca760712eb9278afe3784082d7"
+    name: "&#1c1c1c☠ Órbita Oscura"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Abismal • Mano Izquierda"
       - ""
-      - "&7Las sombras te"
-      - "&7rodean constantemente."
+      - "&7Las sombras eternas"
+      - "&7rodean tu existencia."
       - ""
-      - "&#555555Efecto:"
-      - "&8• Oscuridad"
+      - "&#555555☠ Maldición:"
+      - "&8▸ Oscuridad"
+      - ""
+      - "&8“El vacío te observa.”"
+    glow: true
 
   pluma_vacio:
-    material: PHANTOM_MEMBRANE
-    name: "&#9999ff☠ Pluma del Vacío"
+    material: FEATHER
+    name: "&#aaaaff☠ Pluma del Vacío"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Abismal • Mano Izquierda"
       - ""
-      - "&7Pierdes el control"
-      - "&7de tu gravedad."
+      - "&7La gravedad deja"
+      - "&7de obedecerte."
       - ""
-      - "&#aaaaffEfecto:"
-      - "&9• Levitación"
+      - "&#aaaaff☠ Maldición:"
+      - "&9▸ Levitación"
+      - ""
+      - "&8“El cielo reclama tu cuerpo.”"
+    glow: true
 
   moneda_maldita:
-    material: IRON_NUGGET
-    name: "&#888888☠ Moneda Maldita"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/e39370a372e223573e676cdb5179a01158f85bae0684f33b4e8cb0e6392244c8"
+    name: "&#7d7d7d☠ Moneda Maldita"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Corrupta • Mano Izquierda"
       - ""
-      - "&7La fortuna te"
-      - "&7ha abandonado."
+      - "&7La fortuna abandonó"
+      - "&7tu destino para siempre."
       - ""
-      - "&#777777Efecto:"
-      - "&8• Mala Suerte"
+      - "&#777777☠ Maldición:"
+      - "&8▸ Mala Suerte"
+      - ""
+      - "&8“El destino se rompió.”"
+    glow: true
 
   alma_pesada:
-    material: SOUL_SAND
-    name: "&#5b4b42☠ Alma Pesada"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/f38fe9203757590655acd7533b3cff4e060c65a2a3d195cbacfebac1287208f3"
+    name: "&#6a584d☠ Alma Pesada"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Oscura • Mano Izquierda"
       - ""
       - "&7Las almas atrapadas"
-      - "&7frenan tu cuerpo."
+      - "&7frenan tu caída."
       - ""
-      - "&#ff5555Efecto:"
-      - "&c• Lentitud al Caer"
+      - "&#ff5555☠ Maldición:"
+      - "&c▸ Lentitud al Caer"
+      - ""
+      - "&8“El inframundo te retiene.”"
+    glow: true
 
   gema_dolor:
-    material: NETHER_BRICK
-    name: "&#aa2222☠ Gema del Dolor"
+    material: PLAYER_HEAD
+    texture: "http://textures.minecraft.net/texture/b5995d7d903b4dc808e2f34fcc9ee5d7d9f90322407ac036b3225073819fa6a5"
+    name: "&#bb2b2b☠ Gema del Dolor"
     lore:
-      - "&8Equipamiento • Mano Derecha"
+      - "&8Reliquia Infernal • Mano Izquierda"
       - ""
-      - "&7Un dolor intenso"
+      - "&7Una agonía intensa"
       - "&7atraviesa tu cuerpo."
       - ""
-      - "&#ff2222Efecto:"
-      - "&c• Daño Instantáneo"
+      - "&#ff3333☠ Maldición:"
+      - "&c▸ Daño Instantáneo"
+      - ""
+      - "&8“El sufrimiento despierta.”"
+    glow: true

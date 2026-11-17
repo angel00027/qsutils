@@ -1,0 +1,26 @@
+eventos:
+  # enabled: true/false -> si false, los codigos de este evento no pueden canjearse
+  welcome_event:
+    enabled: true
+    actions:
+      - "[CONSOLE] give %player% diamond 5"
+      - "[CONSOLE] eco give %player% 1000"
+      - "[MESSAGE] &aCódigo reclamado!"
+      - "[TITLE] &e¡Felicidades!;&aRecompensa recibida"
+
+  twitch_sub:
+    reusable: true
+    enabled: true
+    actions:
+      - "[MESSAGE] &dGracias por suscribirte!"
+      - "[CONSOLE] eco give %player% 5000"
+    codigos:
+      - "TWITCHSUB"
+
+  streamer_bonus:
+    enabled: true
+    actions:
+      - "[CONSOLE] give %player% emerald 10"
+      - "[CONSOLE] eco give %player% 2500"
+      - "[CONSOLE] lp user %player% permission set streamer.bonus true"
+      - "[MESSAGE] &bStreamer bonus redeemed!"

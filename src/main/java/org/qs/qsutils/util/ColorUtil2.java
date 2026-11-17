@@ -21,22 +21,30 @@ public class ColorUtil2 {
     public static Component parse(String text) {
         if (text == null || text.isEmpty()) return Component.empty();
 
+        // 1. HEX legacy -> MiniMessage
         text = HEX_AMPERSAND.matcher(text).replaceAll("<#$1>");
 
-        boolean looksMini =
-                text.contains("<#") ||
-                        text.contains("<gradient") ||
-                        text.contains("<rainbow>");
+        // 2. legacy colors -> MiniMessage
+        text = text
+                .replace("&0", "<black>")
+                .replace("&1", "<dark_blue>")
+                .replace("&2", "<dark_green>")
+                .replace("&3", "<dark_aqua>")
+                .replace("&4", "<dark_red>")
+                .replace("&5", "<dark_purple>")
+                .replace("&6", "<gold>")
+                .replace("&7", "<gray>")
+                .replace("&8", "<dark_gray>")
+                .replace("&9", "<blue>")
+                .replace("&a", "<green>")
+                .replace("&b", "<aqua>")
+                .replace("&c", "<red>")
+                .replace("&d", "<light_purple>")
+                .replace("&e", "<yellow>")
+                .replace("&f", "<white>")
+                .replace("&r", "<reset>");
 
-        if (looksMini) {
-            try {
-                return MINI.deserialize(text);
-            } catch (Exception ignored) {
-                // fallback
-            }
-        }
-
-        return LEGACY.deserialize(text);
+        return MINI.deserialize(text);
     }
 
 
@@ -57,6 +65,9 @@ public class ColorUtil2 {
                 // fallback
             }
         }
+
+        // normaliza codigos de seccion (§) a & para soportar ambos
+        text = text.replace('\u00A7', '&');
 
         return LEGACY.deserialize(text);
     }

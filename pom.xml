@@ -46,6 +46,16 @@
             <resource>
                 <directory>src/main/resources</directory>
                 <filtering>true</filtering>
+                <excludes>
+                    <exclude>bedrock/*.mcpack</exclude>
+                </excludes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <includes>
+                    <include>bedrock/*.mcpack</include>
+                </includes>
             </resource>
         </resources>
     </build>
@@ -73,13 +83,105 @@
             <scope>provided</scope>
         </dependency>
 
-
+        <!-- Vault -->
+        <dependency>
+            <groupId>com.github.MilkBowl</groupId>
+            <artifactId>VaultAPI</artifactId>
+            <version>1.7</version>
+            <scope>provided</scope>
+        </dependency>
 
         <dependency>
             <groupId>me.clip</groupId>
             <artifactId>placeholderapi</artifactId>
             <version>2.12.2</version>
             <scope>provided</scope>
+        </dependency>
+        <!-- Integraciones de los menús 3D (solo para compilar; no se incluyen en el jar) -->
+        <dependency>
+            <groupId>mp.quesito</groupId>
+            <artifactId>qskit</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/Qskit.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>mp.quesito</groupId>
+            <artifactId>qscrates</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/QsCrates.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>mp.quesito</groupId>
+            <artifactId>qspets</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/QsPets.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>mp.quesito</groupId>
+            <artifactId>qsclan</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/QsClan.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>mp.quesito</groupId>
+            <artifactId>qsjobs</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/qsjobs.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>mp.quesito</groupId>
+            <artifactId>qscosmetics</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/QsCosmetics.jar</systemPath>
+            </dependency>
+        <dependency>
+            <groupId>org.qs</groupId>
+            <artifactId>qsrecompensas</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/QsRecompensas.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>mp.quesito</groupId>
+            <artifactId>qsproteccion</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/QsProteccion.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>mp.quesito</groupId>
+            <artifactId>protectionstones-local</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/ProtectionStones.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>mp.quesito</groupId>
+            <artifactId>floodgate-local</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/floodgate.jar</systemPath>
+        </dependency>
+        <!-- Modelos de BetterModel en la vista previa de los menús 3D -->
+        <dependency>
+            <groupId>kr.toxicity.model</groupId>
+            <artifactId>bettermodel-api-local</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/bettermodel-api-3.6.0.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>com.ticxo</groupId>
+            <artifactId>modelengine-local</artifactId>
+            <version>R4.1.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/ModelEngine.jar</systemPath>
         </dependency>
     </dependencies>
 </project>

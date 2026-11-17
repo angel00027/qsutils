@@ -16,64 +16,48 @@ public class DiscordWebhook {
         this.webhookUrl = webhookUrl;
     }
 
-    // 🔹 MENSAJE SIMPLE
     public void sendMessage(String content) {
-        sendJson("{"
-                + "\"content\":\"" + escape(content) + "\""
-                + "}");
+        sendJson("{\"content\":\"" + escape(content) + "\"}");
     }
 
-    // 🔹 EMBED COMPLETO
     public void sendEmbed(String title, String description, int color, String footer,
                           String imageUrl, String thumbnailUrl, String authorName) {
 
         StringBuilder json = new StringBuilder();
         json.append("{\"embeds\":[{");
 
-        // title
-        if (title != null && !title.isEmpty()) {
-            json.append("\"title\":\"").append(escape(title)).append("\",");
+        boolean first = true;
+
+        first = append(json, first, "title", title);
+        first = append(json, first, "description", description);
+
+        json.append(first ? "" : ",")
+                .append("\"color\":").append(color);
+
+        first = false;
+
+        if (authorName != null && !authorName.isBlank()) {
+            json.append(",\"author\":{\"name\":\"")
+                    .append(escape(authorName))
+                    .append("\"}");
         }
 
-        // description
-        if (description != null && !description.isEmpty()) {
-            json.append("\"description\":\"").append(escape(description)).append("\",");
+        if (footer != null && !footer.isBlank()) {
+            json.append(",\"footer\":{\"text\":\"")
+                    .append(escape(footer))
+                    .append("\"}");
         }
 
-        // color
-        json.append("\"color\":").append(color).append(",");
-
-        // author
-        if (authorName != null && !authorName.isEmpty()) {
-            json.append("\"author\":{")
-                    .append("\"name\":\"").append(escape(authorName)).append("\"")
-                    .append("},");
+        if (imageUrl != null && !imageUrl.isBlank()) {
+            json.append(",\"image\":{\"url\":\"")
+                    .append(escape(imageUrl))
+                    .append("\"}");
         }
 
-        // footer
-        if (footer != null && !footer.isEmpty()) {
-            json.append("\"footer\":{")
-                    .append("\"text\":\"").append(escape(footer)).append("\"")
-                    .append("},");
-        }
-
-        // image
-        if (imageUrl != null && !imageUrl.isEmpty()) {
-            json.append("\"image\":{")
-                    .append("\"url\":\"").append(escape(imageUrl)).append("\"")
-                    .append("},");
-        }
-
-        // thumbnail
-        if (thumbnailUrl != null && !thumbnailUrl.isEmpty()) {
-            json.append("\"thumbnail\":{")
-                    .append("\"url\":\"").append(escape(thumbnailUrl)).append("\"")
-                    .append("},");
-        }
-
-        // quitar última coma si existe
-        if (json.charAt(json.length() - 1) == ',') {
-            json.deleteCharAt(json.length() - 1);
+        if (thumbnailUrl != null && !thumbnailUrl.isBlank()) {
+            json.append(",\"thumbnail\":{\"url\":\"")
+                    .append(escape(thumbnailUrl))
+                    .append("\"}");
         }
 
         json.append("}]}");
@@ -81,9 +65,22 @@ public class DiscordWebhook {
         sendJson(json.toString());
     }
 
-    // 🔹 CORE REQUEST
-    private void sendJson(String jsonPayload) {
+    // ✔ SAFE APPENDER (evita comas rotas y campos vacíos)
+    private boolean append(StringBuilder json, boolean first, String key, String value) {
+        if (value == null || value.isBlank()) return first;
 
+        if (!first) json.append(",");
+
+        json.append("\"")
+                .append(key)
+                .append("\":\"")
+                .append(escape(value))
+                .append("\"");
+
+        return false;
+    }
+
+    private void sendJson(String jsonPayload) {
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -109,7 +106,6 @@ public class DiscordWebhook {
         }.runTaskAsynchronously(Qsutils.getPlugin(Qsutils.class));
     }
 
-    // 🔹 ESCAPE JSON
     private String escape(String text) {
         if (text == null) return "";
         return text

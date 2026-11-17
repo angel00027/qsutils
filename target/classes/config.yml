@@ -1,62 +1,191 @@
+# =========================================================
+# 🔹 INFORMACIÓN GENERAL DEL PLUGIN
+# =========================================================
+plugin:
+  # Formato del comando /qsutils version
+  version-format: "&6{name} &fv{version}"
+
+  # Mostrar información del servidor (Bukkit/Paper version)
+  show-server: true
+
+
+update-checker:
+  enabled: true
+  notify-on-join: false
+
+# Tiempo de reutilizacion de comando /live
+live:
+  cooldown: 30s
+cooldown-display: 5s
+
+# =========================================================
+# 🔹 PÓSTERS DE IMAGEN PARA JUGADORES (/ads item)
+# =========================================================
+# Cada mapa mide 128x128 px. Un póster 3x2 = 3 mapas de ancho
+# por 2 de alto (6 mapas en total).
+#
+# COMANDOS:
+#   /ads item <imagen.png> <ancho>x<alto> [jugador]
+#   /ads item <preset> [jugador]
+ad-items:
+  # Tamaño por defecto cuando no se indica en el comando (Ancho x Alto)
+  default-size: "2x2"
+
+  # Editor de imágenes de póster: /ads images
+  #   Permite editar nombre, descripción, tamaño por defecto y modo de
+  #   ajuste de cada imagen de la carpeta images/.
+  #   Se guardan en posters-images.yml (se crea solo al usar /ads images).
+  #   El tamaño/name guardados se usan como fallback en:
+  #   /ads item <imagen.png> [tamaño] [jugador] [nombre]
+
+  # Tamaño máximo permitido (evita entregar decenas de mapas por error)
+  max-size: 12
+
+  # Modo de ajuste de la imagen: COVER, CONTAIN, STRETCH, SMART
+  resize-mode: SMART
+
+  # Consumir el item del póster al pegarlo en la pared (true/false)
+  consume-on-place: true
+
+  # Cooldown entre clics en botones de póster (milisegundos)
+  button-cooldown: 1000
+
+  # Botones sobre los pósters (estilo InteractiveBoard).
+  # Se colocan al pegar la imagen correspondiente.
+  #   x = columna (0 = izquierda), y = fila (0 = arriba)
+  # Acciones:
+  #   command:<cmd>           -> ejecuta como consola (puedes usar <player>)
+  #   player_command:<cmd>    -> ejecuta como el jugador que hace click
+  #   message:<mensaje>       -> mensaje solo al jugador
+  #   broadcast:<mensaje>     -> mensaje a todos
+  # material: item que se muestra en el botón. model: CustomModelData (0 = ninguno)
+  buttons:
+    ejemplo:
+      - x: 2
+        y: 0
+        material: DIAMOND
+        model: 0
+        action: "command:say <player> tocó el póster"
+      - x: 0
+        y: 2
+        material: REDSTONE_BLOCK
+        model: 0
+        action: "message:&aGracias por visitar el póster"
+
+  # Presets configurables -> /ads item <preset> [jugador] [nombre]
+  #   name: nombre amigable del póster (si no se pone, se muestra el archivo de imagen)
+  presets:
+    cartel_1x1:
+      image: "ejemplo.png"
+      width: 1
+      height: 1
+      name: "Cartel ejemplar"
+    mural_3x3:
+      image: "ejemplo.png"
+      width: 3
+      height: 3
+      name: "Mural ejemplar"
+    banner_4x2:
+      image: "ejemplo.png"
+      width: 4
+      height: 2
+# =========================================================
+# 🔹 CONFIGURACIÓN DE DISCORD
+# =========================================================
 discord:
+
+  # Webhook global (fallback si no hay uno por broadcast)
   webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+
+  # Nombre del bot en Discord
   username: "QSUtils"
+
+  # Avatar del bot en Discord
   avatar: "https://i.imgur.com/example.png"
+
+  # Enviar mensajes también al chat de Minecraft
   send-to-minecraft: true
 
+
+  # =======================================================
+  # 🔹 BROADCASTS
+  # =======================================================
   broadcasts:
 
+    # =====================================================
+    # 🟢 JOIN EVENT
+    # =====================================================
     join:
       send-to-minecraft: true
       webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+
+      # Mensaje simple (no embed)
       message: "🟢 %player_name% ha entrado al servidor"
 
+
+    # =====================================================
+    # 🔴 RESTART EVENT
+    # =====================================================
     restart:
       send-to-minecraft: true
+
+      # Mensaje multilínea
       message:
         - "🔴 Servidor reiniciando"
         - "Tiempo restante: 5 minutos"
 
+
+    # =====================================================
+    # 🎉 EVENT SYSTEM
+    # =====================================================
     event:
       send-to-minecraft: true
       webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+
       embed:
         title: "🎉 Evento iniciado"
+
+        # Lista de líneas (se unen con \n)
         description:
           - "🎉 Un evento ha comenzado"
           - "Organizado preparado por el equipo de QSUtils"
+
         color: 65280
         footer: "QSUtils"
         author: "Sistema de Eventos"
-        #parte de arriba a la derecha
+
+        # Imagen pequeña (top-right Discord embed)
         thumbnail: "https://i.imgur.com/AXNTAlq.png"
-        #parte de abajo
+
+        # Imagen grande (bottom embed)
         image: "https://i.imgur.com/3z5hqRE.jpeg"
 
       minecraft:
         message:
-          - "&#F4FC83🎉 &#88FC83Un evento ha comenzados"
-          - "&#88FC83Organizado preparado por el equipo de QSUtils"
+          - "&#F4FC83🎉 &#88FC83Un evento ha comenzado"
+          - "&#88FC83Organizado por el equipo de QSUtils"
 
 
-
+    # =====================================================
+    # ⚔ KOTH PRE START
+    # =====================================================
     koth_pre_start:
       send-to-minecraft: true
       webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
 
       embed:
         title: "⚔ KOTH próximo a iniciar"
+
         description:
           - "⏳ El KOTH comenzará en 10 minutos"
           - "Prepárate para la batalla"
           - "📍 Zona: Spawn Arena"
           - "usa el comando /koth para más información"
+
         color: 16753920
         footer: "QSUtils - Sistema de Eventos KOTH"
         author: "Pre-Evento KOTH"
-        #parte de arriba a la derecha
         thumbnail: "https://i.imgur.com/AXNTAlq.png"
-        #parte de abajo
         image: "https://i.imgur.com/3z5hqRE.jpeg"
 
       minecraft:
@@ -64,9 +193,14 @@ discord:
           - "§6⚔ §eKOTH inicia en §c10 minutos"
           - "§7Prepárate para la batalla"
 
+
+    # =====================================================
+    # ⚠ MAINTENANCE EVENT
+    # =====================================================
     maintenance:
       send-to-minecraft: true
       webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+
       embed:
         title: "⚠ Mantenimiento"
         description:
@@ -76,50 +210,419 @@ discord:
         footer: "QSUtils"
 
 
+# =========================================================
+# 🔹 SISTEMA DE SCHEDULER (TAREAS AUTOMÁTICAS)
+# =========================================================
+
+
+# Estos tipos se usan en el tipos de INTERVAL,ONCE, WEEKLY, :
+# - actions
+
+# Estos tipos se usan en el tipos de COUNTDOWN :
+# - start-actions
+# - announce-actions
+# - end-actions
+#
+# FORMATO:
+# - "[tipo] contenido"
+#
+# =========================================================
+# 📌 TIPOS DISPONIBLES
+# =========================================================
+# [message]    → Mensaje privado al jugador o audiencia
+# [broadcast]  → Mensaje global a todos los jugadores
+# [command]    → Ejecuta comando como jugador
+# [console]    → Ejecuta comando como consola
+# [title]      → Título y subtítulo en pantalla
+# [actionbar]  → Mensaje en la barra inferior del jugador
+# [sound]      → Reproduce sonido (SOUND VOLUME PITCH)
+# [discord]    → Ejecuta acción de Discord configurada
+# [velocity]   → Comunicación con proxy (Velocity/Bungee)
+# [bossbar]    → Muestra bossbar temporal con progreso
+
+# =========================================================
+# 📌 FORMATO GENERAL
+# =========================================================
+# Todos los actions deben seguir este formato:
+# [tipo] contenido
+
+# =========================================================
+# 📌 EJEMPLOS
+# =========================================================
+# [message] &aHola %player_name%!
+# [broadcast] &eEvento iniciado correctamente
+# [command] spawn
+# [console] give %player_name% diamond 1
+# [title] &aEVENTO;&7Iniciado correctamente
+# [actionbar] &eTiempo restante: %qsutils_countdown_event%
+# [sound] ENTITY_PLAYER_LEVELUP;1;1
+# [discord] join
+# [velocity] lobby
+# [bossbar] &aEvento activo;GREEN;PROGRESS;10
+# =========================================================
+
 scheduler:
+
+  # Zona horaria del sistema de tareas
   timezone: "America/Guayaquil"
+
+
+  # =======================================================
+  # 🔹 TIPOS DE TAREAS
+  # =======================================================
 
   tasks:
 
-    restart_warning:
-      enabled: true
-      type: ONCE
-      date: "2026-05-10"
-      time: "18:30:00"
-      broadcast: "restart"
-
-    event_start:
-      enabled: true
-      type: ONCE
-      date: "2026-05-05"
-      time: "20:00:00"
-      broadcast: "event"
-
-    interval_event:
+    # =====================================================
+    # ONCE - Ejecuta una sola vez en fecha/hora exacta
+    # =====================================================
+    evento_unico:
       enabled: false
-      type: INTERVAL
-      every: 2m
-      broadcast: "event"
-      run-on-start: false
+      type: ONCE
+      date: "2026-05-20"
+      time: "18:00:00"
 
-    daily_event:
-      enabled: true
+      actions:
+        - "[message] &aEl evento único ha comenzado!"
+        - "[broadcast] &eServidor iniciado"
+
+
+    # =====================================================
+    # DAILY - Ejecuta todos los días
+    # =====================================================
+    reinicio_diario:
+      enabled: false
       type: DAILY
-      time: "21:15:00"
-      broadcast: "event"
+      time: "04:00:00"
 
-    weekly_restart:
-      enabled: true
+      actions:
+        - "[broadcast] &cReinicio diario ejecutado"
+
+
+    # =====================================================
+    # WEEKLY - Ejecuta cada semana
+    # =====================================================
+    recompensa_semanal:
+      enabled: false
       type: WEEKLY
       day: "SUNDAY"
-      time: "03:00:00"
-      broadcast: "restart"
+      time: "20:00:00"
 
-    monthly_maintenance:
-      enabled: true
+      actions:
+        - "[broadcast] &6Recompensa semanal disponible"
+
+
+    # =====================================================
+    # MONTHLY - Ejecuta cada mes
+    # =====================================================
+    pago_mensual:
+      enabled: false
       type: MONTHLY
       day: 1
-      time: "02:00:00"
-      broadcast: "maintenance"
+      time: "00:00:00"
+
+      actions:
+        - "[broadcast] &aPago mensual entregado"
 
 
+    # =====================================================
+    # INTERVAL - Ejecuta cada X tiempo
+    # =====================================================
+    limpieza_items:
+      enabled: false
+      type: INTERVAL
+      every: "30m"
+      run-on-start: true
+
+      actions:
+        - "[broadcast] &eLimpieza de items en el suelo"
+
+
+    # =====================================================
+    # COUNTDOWN DAILY - Temporizador diario
+    # =====================================================
+    countdown_diario:
+      enabled: false
+      type: COUNTDOWN
+
+      duration: "1h"
+      time: "19:00:00"
+
+      # =================================================
+      # CUÁNDO ANUNCIAR
+      # =================================================
+      announce-at:
+        - 4m
+        - 3m
+        - 2m
+        - 1m
+
+      start-actions:
+        - "[broadcast] &aEl countdown ha iniciado"
+
+      announce-actions:
+        - "[broadcast] &eFaltan %qsutils_countdown_countdown_diario%"
+
+      end-actions:
+        - "[broadcast] &cCountdown finalizado"
+
+
+    # =====================================================
+    # COUNTDOWN WEEKLY
+    # =====================================================
+    evento_semanal:
+      enabled: false
+      type: COUNTDOWN
+
+      duration: "2h"
+      day: "SATURDAY"
+      time: "21:00:00"
+      # =================================================
+      # CUÁNDO ANUNCIAR
+      # =================================================
+      announce-at:
+        - 4m
+        - 3m
+        - 2m
+        - 1m
+      start-actions:
+        - "[broadcast] &aEvento semanal iniciado"
+
+      announce-actions:
+        - "[broadcast] &eTiempo restante: %qsutils_countdown_evento_semanal%"
+
+      end-actions:
+        - "[broadcast] &cEvento semanal terminado"
+
+
+    # =====================================================
+    # COUNTDOWN YEARLY
+    # =====================================================
+    navidad:
+      enabled: false
+      type: COUNTDOWN
+
+      duration: "3h"
+      month: 12
+      day: 25
+      time: "00:00:00"
+      # =================================================
+      # CUÁNDO ANUNCIAR
+      # =================================================
+      announce-at:
+        - 4m
+        - 3m
+        - 2m
+        - 1m
+      start-actions:
+        - "[broadcast] &c¡Evento navideño iniciado!"
+
+      announce-actions:
+        - "[broadcast] &eNavidad termina en %qsutils_countdown_navidad%"
+
+      end-actions:
+        - "[broadcast] &aEvento navideño finalizado"
+
+
+    # =====================================================
+    # COUNTDOWN ONCE (EVENTO CON FECHA FIJA)
+    # =====================================================
+    mantenimiento:
+      enabled: false
+      type: COUNTDOWN
+
+      duration: "10m"
+      date: "2026-06-01"
+      time: "22:00:00"
+      # =================================================
+      # CUÁNDO ANUNCIAR
+      # =================================================
+      announce-at:
+        - 4m
+        - 3m
+        - 2m
+        - 1m
+      start-actions:
+        - "[broadcast] &cServidor entrando en mantenimiento"
+
+      announce-actions:
+        - "[broadcast] &eReinicio en %qsutils_countdown_mantenimiento%"
+
+      end-actions:
+        - "[broadcast] &4Servidor reiniciando..."
+
+
+
+streamer:
+
+  gui:
+    size: 54
+    title: '&#9146FFStreamer Setup'
+
+    close-button:
+      enabled: true
+      material: BARRIER
+      display: '&cCerrar'
+      slot: 49
+      lore:
+        - '&7Click para cerrar'
+
+  platforms:
+
+    twitch:
+      material: PURPLE_WOOL
+      display: '&5Twitch'
+      slot: 11
+      lore:
+        - '&7Configura tu Twitch'
+
+    youtube:
+      material: RED_WOOL
+      display: '&cYouTube'
+      slot: 13
+      lore:
+        - '&7Configura tu canal'
+        - '&7de YouTube'
+
+    kick:
+      material: LIME_WOOL
+      display: '&aKick'
+      slot: 15
+      lore:
+        - '&7Configura tu Kick'
+
+    tikTok:
+      material: BLACK_WOOL
+      display: '&#27F5B7TikTok'
+      slot: 29
+      lore:
+        - '&7Configura tu TikTok'
+
+streamer-gui:
+  size: 54
+
+  slots:
+    head: 29
+    vote: 20
+    back: 45
+
+  platforms:
+    start-slots:
+      - 13
+      - 14
+      - 15
+      - 16
+      - 22
+      - 23
+      - 24
+      - 25
+
+streamer-rewards:
+
+  5:
+    - "[MESSAGE] &aHas alcanzado 5 votos!"
+    - "[SOUND] ENTITY_PLAYER_LEVELUP"
+    - "[CONSOLE] give %owner% diamond 3"
+
+  10:
+    - "[BROADCAST] &b%owner% ha llegado a 10 votos!"
+    - "[CONSOLE] crate key give %owner% vote 1"
+
+  25:
+    - "[TITLE] &6STREAMER|&f25 votos alcanzados"
+    - "[CONSOLE] lp user %owner% permission set streamer.vip true"
+
+# =========================================================
+# 🔹 SISTEMA DE ASCENSORES
+# =========================================================
+# Los bloques de ascensor se definen aqui con material VANILLA.
+# ACTIVACION: coloca un bloque normal y luego dale shift + clic
+# DERECHO con la herramienta (abajo) para convertirlo en ascensor.
+# Colocar un bloque normal NO afecta nada.
+#
+# Al activarlo queda registrado con su DUEÑO. Para ROMPERLO el
+# dueño debe agacharse (shift) y picar: se des-registra y le
+# devuelve el item al inventario. Otros jugadores no pueden romperlo.
+# Esos datos van a data.db.
+#
+# El jugador SALTA para subir y se AGACHA (shift) para bajar.
+# IMPORTANTE: todos los pisos deben estar alineados en la
+# MISMA linea vertical (misma X y Z), y con el MISMO material.
+elevator:
+  # Activar/desactivar el sistema completo
+  enabled: true
+
+  # Items de bloques de ascensor (vanilla). Se entregan con
+  # /qsutils elevator give <id>
+  #
+  #   material            -> bloque vanilla aceptado como ascensor
+  #   name                -> nombre del item (opcional, con & para color)
+  blocks:
+    ascensor_blanco:
+      material: QUARTZ_BLOCK
+      name: "&fBloque de Ascensor"
+    ascensor_hierro:
+      material: IRON_BLOCK
+      name: "&7Bloque de Ascensor"
+  # Herramienta para ACTIVAR bloques como ascensor (shift+clic derecho)
+  activator-material: STICK
+
+  # Limite de ascensores por jugador. Ademas, con permisos se puede
+  # subir el limite de cada jugador:
+  #   qsutils.elevator.limit.<numero>   (ej: qsutils.elevator.limit.100)
+  #   qsutils.elevator.limit.unlimited  -> sin limite
+  limit:
+    default: 3
+
+  # Sonido al teleportear (SOUND;VOLUMEN;PITCH)
+  sound: "ENTITY_ENDERMAN_TELEPORT;1;1"
+
+  # Mensaje al subir/bajar correctamente.
+  # {floor} = coordenada Y del piso, {player} = nombre del jugador
+  message: "&aAscensor &7> &fPiso {floor}"
+
+  # Mensajes cuando NO hay otro piso en esa direccion
+  # (dejar vacio "" para desactivarlos)
+  messages:
+    no-up: "&cNo hay otro piso arriba."
+    no-down: "&cNo hay otro piso abajo."
+
+    # Al activar un bloque (shift + clic con la herramienta)
+    activated: "&aBloque registrado como ascensor: &e{id}"
+
+    # Al activar un bloque que no esta configurado como ascensor
+    not-config-block: "&cEse bloque no está configurado como ascensor."
+
+    # Al activar un bloque que ya es ascensor
+    already-registered: "&cEste bloque ya es un ascensor."
+
+    # Al activar sin permisos suficientes
+    limit-reached: "&cAlcanzaste el límite de ascensores ({limit})."
+
+    # Al romperlo con shift+clic
+    removed: "&cBloque de ascensor eliminado."
+
+    # Al picarlo sin shift
+    break-not-sneaking: "&cAgáchate (shift) y pica para romper el bloque de ascensor."
+
+    # Al picarlo no siendo el dueno
+    break-not-owner: "&cEste ascensor es de otro jugador, solo su dueño puede romperlo."
+
+# NOTA: las recetas de crafteo se configuran en el archivo crafts.yml
+# (o con el menu en el juego: /qsutils craftadmin)
+
+# =====================================================
+# ANUNCIOS - indicador de páginas bajo cada cartel
+# =====================================================
+ads:
+  page-indicator:
+    enabled: true
+    format: "&7◀ &fPágina &#FFD166{page}&7/&f{pages} &7▶"
+    dots: true
+    dots-separator: "
+"
+    dot-active: "&#FFD166●"
+    dot-inactive: "&8●"
+    scale: 1.0
+    offset-y: -0.08          # distancia bajo el borde inferior del cartel
+    background: "#90000000"  # #AARRGGBB  (00 = sin fondo)
