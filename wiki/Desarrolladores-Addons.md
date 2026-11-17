@@ -33,6 +33,30 @@ QSUtils no está en un repositorio Maven: añade el jar como dependencia `provid
 
 (Gradle: `compileOnly(files("libs/qsutils.jar"))`.) **No** lo metas dentro de tu jar (no lo *shadees*).
 
+### Dónde se instala: `plugins/qsutils/addons/`
+
+Para no llenar `plugins/` de jars, los addons van **dentro de la carpeta de qsutils**:
+
+```
+plugins/
+├── qsutils.jar
+└── qsutils/
+    └── addons/
+        ├── QsCasas.jar          ← el addon
+        └── QsCasas/             ← su config y datos (se crea sola)
+            └── config.yml
+```
+
+- qsutils carga cada `addons/*.jar` (orden alfabético) **al final de su `onEnable`**, cuando la API ya está lista. Paper llama al `onLoad()` y `onEnable()` del addon como a cualquier plugin.
+- Al apagarse, qsutils apaga primero sus addons.
+- La carpeta de datos del addon (`getDataFolder()`, `saveDefaultConfig()`…) pasa a ser `plugins/qsutils/addons/<Nombre>/`. Si ya existía una `plugins/<Nombre>/` con datos, se sigue usando esa.
+- `/qsutils addons` lista los addons cargados.
+- Para actualizar un addon: reemplaza su jar en `addons/` y **reinicia** (no uses `/reload`; `plugins/update/` no sirve para los jars de `addons/`).
+- Si el mismo addon está también en `plugins/`, gana el de `plugins/` y el de `addons/` se ignora (sale un aviso).
+- Sigue siendo un plugin normal: aparece en `/plugins`, registra sus comandos en su `plugin.yml`, y también funciona si alguien lo pone en `plugins/` directamente.
+
+Ejemplo completo y real: el addon **QsCasas** (`proyectos/QsCasas`), casas con límite por permisos, menú de cofre y menú 3D.
+
 ---
 
 ## 2. La API en 30 segundos

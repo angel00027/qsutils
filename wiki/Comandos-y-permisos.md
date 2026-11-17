@@ -7,6 +7,7 @@
 | Subcomando | Descripción |
 |---|---|
 | `version` | Versión del plugin y del servidor |
+| `addons` | Lista los addons cargados desde `plugins/qsutils/addons/` ([guía](Desarrolladores-Addons.md)) |
 | `parse <texto>` / `debug` | Prueba de conversión de colores/placeholders (`qsutils.debug`) |
 | `reload <config\|items\|scheduler\|all>` | Recargar |
 | `item <categoria> <item>` | Darte un item de `items/*.yml` |

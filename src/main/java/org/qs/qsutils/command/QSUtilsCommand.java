@@ -102,6 +102,20 @@ public class QSUtilsCommand implements CommandExecutor, TabCompleter {
 
         switch (args[0].toLowerCase()) {
 
+            case "addons": {
+                org.qs.qsutils.addon.AddonLoader al = plugin.getAddonLoader();
+                if (al == null || al.loaded().isEmpty()) {
+                    sender.sendMessage("§7No hay addons en §fplugins/qsutils/addons/");
+                    return true;
+                }
+                sender.sendMessage("§6Addons de qsutils §7(" + al.loaded().size() + "):");
+                for (org.bukkit.plugin.Plugin p : al.loaded()) {
+                    sender.sendMessage((p.isEnabled() ? " §a● " : " §c● ") + "§f" + p.getName()
+                            + " §7v" + p.getDescription().getVersion());
+                }
+                return true;
+            }
+
             case "version": {
 
                 String name = plugin.getDescription().getName();
@@ -1532,6 +1546,7 @@ public class QSUtilsCommand implements CommandExecutor, TabCompleter {
             if (sender.hasPermission("qsutils.use")) {
                 completions.add("version");
                 completions.add("discord");
+                completions.add("addons");
             }
 
             if (sender.hasPermission("qsutils.debug")) {

@@ -93,6 +93,13 @@ public final class Qsutils extends JavaPlugin {
     public org.qs.qsutils.holomenu.HoloMenuManager getHoloMenuManager() {
         return holoMenuManager;
     }
+
+    // Addons en plugins/qsutils/addons/*.jar
+    private org.qs.qsutils.addon.AddonLoader addonLoader;
+
+    public org.qs.qsutils.addon.AddonLoader getAddonLoader() {
+        return addonLoader;
+    }
     private Economy economy;
     private AdminStreamerEditGUI adminStreamerEditGUI;
     // CODE ADMIN
@@ -153,6 +160,14 @@ public final class Qsutils extends JavaPlugin {
 
         // 🔥 OPTIMIZACIÓN DE CARGA EN FRÍO (Evita picos en primer clic del GUI)
         warmupBukkitComponents();
+
+        // 🔹 addons de plugins/qsutils/addons/*.jar (al final: ya está todo listo para la API)
+        addonLoader = new org.qs.qsutils.addon.AddonLoader(this);
+        try {
+            addonLoader.loadAll();
+        } catch (Throwable t) {
+            getLogger().warning("[Addons] Error general cargando addons: " + t);
+        }
 
         getLogger().info("QSUtils activado correctamente.");
     }
@@ -692,6 +707,9 @@ public final class Qsutils extends JavaPlugin {
     public void onDisable() {
 
         getLogger().info("Apagando QSUtils...");
+
+        // Primero los addons (dependen de qsutils)
+        if (addonLoader != null) addonLoader.disableAll();
 
         try {
             if (nameplateManager != null) nameplateManager.shutdown();

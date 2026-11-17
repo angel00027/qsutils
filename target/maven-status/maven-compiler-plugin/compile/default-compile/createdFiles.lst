@@ -141,6 +141,7 @@ org\qs\qsutils\command\AdminStreamerTabCompleter.class
 org\qs\qsutils\craft\CraftQueueManager$PendingCraft.class
 org\qs\qsutils\action\ActionBarAction.class
 org\qs\qsutils\api\event\HoloMenuOpenEvent.class
+org\qs\qsutils\addon\AddonLoader.class
 org\qs\qsutils\ads\shop\AdMarketHolder.class
 org\qs\qsutils\ads\AdPageIndicator.class
 org\qs\qsutils\craft\CraftRequirement.class
