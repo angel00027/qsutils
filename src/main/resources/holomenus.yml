@@ -1,0 +1,716 @@
+# =====================================================================
+#  QSUtils - MENÚS 3D (paneles holográficos flotantes)
+# =====================================================================
+#  Abrir:   /holomenu open <menu> [jugador]
+#  Desde un NPC (consola):  holomenu open principal %player%
+#  Recargar: /holomenu reload
+#
+#  - El panel aparece delante del jugador y SOLO lo ve él.
+#  - Mira un botón (se ilumina) y haz clic izquierdo o derecho.
+#  - Agáchate para cerrar (o pulsa "Cerrar").
+#  - Si hay más botones de los que caben (columns x rows) se crean
+#    páginas automáticamente con ◀ ▶ y "Página X/Y".
+#
+#  Textos: admiten &colores, &#RRGGBB, MiniMessage (<gradient:..>, <b>) y PlaceholderAPI.
+#
+#  Iconos:
+#    icon: DIAMOND
+#    icon:
+#      material: PAPER
+#      item-model: "nexo:icono_tienda"   # modelo del resource pack (1.21.4+)
+#      custom-model-data: 1001
+#      nexo: "icono_tienda"              # o directamente un item de Nexo
+#      head: "<textura base64 / url>"    # cabeza personalizada
+#      glow: true
+#      scale: 1.2
+#
+#  Vista previa 3D (panel al lado del menú con un mob o un modelo + descripción):
+#    En el menú   -> se ve al abrir.        En un botón -> se ve al mirar ese botón.
+#    preview: ZOMBIE                 # mob vanilla
+#    preview: "forestpets_owl"       # modelo de BetterModel o ModelEngine (busca en los dos)
+#    preview: "meg:dragon"           # forzar ModelEngine   ·   "bm:forestpets_owl" forzar BetterModel
+#    preview:
+#      entity: ALLAY                 # o  model: "forestpets_owl"
+#      engine: auto                  # auto | bettermodel | modelengine
+#      animation: idle               # solo modelos (BetterModel / ModelEngine)
+#      scale: 1.0                    # el tamaño ya se ajusta solo al panel; esto lo multiplica
+#      rotate: 1.5                   # grados por tick (0 = quieto)   ·   yaw: 0  giro inicial
+#      baby: false
+#      title: "&6Allay"
+#      description:
+#        - "&7Primera línea"
+#        - "&7Segunda línea"
+#      fit: true                     # false = no ajustar: "scale" pasa a ser el tamaño real
+#      offset-x: 0   offset-y: 0   offset-z: 0    # mover el modelo (derecha / arriba / hacia ti)
+#      title-scale: 0.62   description-scale: 0.42
+#    En el menú además (si no los pones valen los de settings.preview):
+#      preview-side: left | right    preview-width: 1.9    preview-height: -1 (= alto del menú)
+#      preview-gap: 0.10             preview-offset-y: 0
+#      stay-open: true               # no se cierra por tiempo ni por alejarte unos pasos:
+#                                    # solo al agacharte o con el botón Cerrar
+#    Probar sin entrar al juego:  /holomenu probar <menu>   (dice si cada mob / modelo funciona)
+#    (Bedrock no ve la vista previa: recibe el formulario de siempre)
+#
+#  ARCHIVOS: cada menú puede ir en su propio archivo en la carpeta  holomenus/<nombre>.yml
+#    (se pueden hacer subcarpetas). Este archivo queda para ajustes, temas e integraciones.
+#
+#  Acciones de los botones:
+#    [open] <menu>     abre otro menú en el mismo panel (con botón Volver)
+#    [back]            vuelve al menú anterior
+#    [next] / [prev]   página siguiente / anterior
+#    [page] <n>        ir a la página n
+#    [close]           cierra el panel
+#    [command] <cmd>   comando como jugador      [console] <cmd>  comando por consola
+#    [message] <txt>   [actionbar] <txt>  [title] ...  [sound] NOMBRE;vol;pitch
+#    (sin corchetes = comando del jugador)
+#
+#  Conexión con tus plugins (si están instalados):
+#    [kit-claim] <kit>        reclama un kit de QsKit
+#    [crate-open] <caja>      abre una caja de QsCrates (gasta llave / dinero)
+#    [pet-toggle] <mascota>   invoca o guarda una mascota de QsPets
+#    [pet-summon] <mascota>   [pet-store]
+#    [open] kit:<kit>         panel con los items del kit + botón Reclamar
+#    [open] crate:<caja>      panel con los premios y su probabilidad + botón Abrir
+#    [refresh]                vuelve a leer el estado de los botones
+#    [clan-open] <qué>        menús de QsClan: menu, members, homes, bank, roles, vault, info, clanes
+#    [mision-start] <id>      acepta una misión del gremio   ·  [mision-cancel] <id>
+#    [job-toggle] <trabajo>   unirse / salir de un trabajo de qsjobs  ·  [job-join] [job-leave] [job-menu]
+#    [open] job:<trabajo>     panel con TODO lo que paga ese trabajo + botón Unirse
+#    [cos-toggle] <id>        ponerse / quitarse un cosmético  ·  [cos-unequip] <categoria|all>  [cos-hide]
+#    [open] cos:<categoria>   panel con los cosméticos de esa categoría (alas, aura, sombrero...)
+#    [prot-manage] <id>       menú de acciones de esa protección  ·  [prot-home] <id>  [prot-menu]
+#    [rec-claim] <id>         reclama una recompensa de QsRecompensas  ·  [rec-menu] abre /recompensas
+#    [open] rec:<id>          panel con lo que trae la recompensa + botón Reclamar
+#
+#  Menús automáticos:   source: qskit | qscrates | qspets | qsclan | qsjobs | qscosmetics | qsproteccion | qsrecompensas
+#    (qsrecompensas admite:  types: [DIARIA, SEMANAL, ...]  rewards: [diaria, ...]  click: auto | claim | preview)
+#    -> crea un botón por kit / caja / mascota (y luego añade los "buttons" que pongas)
+#
+#  Botones vivos:   live: "kit:vip" | "crate:basica" | "pet:active"
+#                    "clan:info" | "clan:bank" | "clan:gremio" | "clan:mision=<id>"
+#                    "clan:rango=<id>" | "clan:eventos" | "clan:evento=<id>"
+#                    "job:minero" | "cos:cat=alas" | "cos:<id>" | "prot:count" | "rec:diaria"
+#    -> el icono, el nombre y el texto cambian solos (cooldown, llaves, mascota invocada...)
+# =====================================================================
+
+settings:
+  distance: 2.8            # distancia del panel a los ojos del jugador
+  height-offset: -0.15     # subir / bajar el panel respecto a los ojos
+  close-distance: 6.0      # si te alejas más que esto se cierra
+  timeout-seconds: 120
+  sneak-to-close: true
+  icon-flip: false         # pon true si los iconos se ven al revés en tu versión
+  live-refresh-ticks: 20   # cada cuánto se actualizan los botones vivos (20 = 1 segundo)
+  # Vista previa 3D (mob / modelo al lado del menú). Cada menú puede cambiar estos valores.
+  preview:
+    side: left               # left | right
+    width: 1.9               # ancho del panel (bloques, se multiplica por "scale" del menú)
+    height: -1               # alto del panel (-1 = el mismo que el menú)
+    gap: 0.10                # separación con el menú
+    offset-y: 0              # subir / bajar el panel
+    title-scale: 0.62        # tamaño del título
+    description-scale: 0.42  # tamaño de la descripción
+    rotate: 1.5              # grados por tick que gira el modelo (0 = quieto)
+    stay-open: true          # con vista previa el menú no se cierra solo (ni por tiempo ni a "close-distance")
+    max-distance: 32         # ...salvo que te alejes más que esto
+  hint: "&7Mira un botón y haz &fclic &8· &7Agáchate o pulsa &cCerrar &7para salir"
+  page-format: "&7Página &f{page}&7/&f{pages}"
+  dot-active: "&#FF9A2E●"
+  dot-inactive: "&8●"
+  prev-label: "&f◀"
+  next-label: "&f▶"
+  close-label: "&c✖ &fCerrar"
+  close-label-short: "&c✖"
+  back-label: "&e↩ &fVolver"
+  back-label-short: "&e↩"
+  sounds:
+    open: "BLOCK_AMETHYST_BLOCK_RESONATE:0.8:1.6"
+    hover: "UI_BUTTON_CLICK:0.15:2.0"
+    click: "UI_BUTTON_CLICK:0.6:1.2"
+    page: "ITEM_BOOK_PAGE_TURN:0.8:1.0"
+    close: "BLOCK_AMETHYST_BLOCK_STEP:0.8:0.8"
+    deny: "BLOCK_NOTE_BLOCK_BASS:0.7:0.6"
+
+# ---------------------------------------------------------------------
+# BEDROCK (Geyser + Floodgate)
+#   Bedrock no puede ver los paneles 3D, así que recibe el MISMO menú como
+#   formulario: título, subtítulo y los mismos botones (con su icono, estado
+#   en vivo, permisos y acciones). [open] y "Volver" funcionan igual.
+#   El resource pack "QsHoloForms" (se copia solo a Geyser-Spigot/packs)
+#   lo dibuja como un panel con cuadrícula de 2 columnas.
+#   Por botón:  bedrock-icon: "textures/items/diamond"  (o una URL https://...)
+#   Por menú:   bedrock-form: false  -> usa bedrock-command en su lugar
+# ---------------------------------------------------------------------
+bedrock:
+  mode: form                 # form = formulario con los botones · command = ejecutar bedrock-command
+  install-pack: true         # generar QsHoloForms.mcpack en Geyser-Spigot/packs (colores de cada tema)
+  nexo-icons: true           # meter en el pack los iconos de los items de Nexo (mismo icono que en Java)
+                             # tus PNG en plugins/qsutils/icons/ -> item de Nexo "qsu_<nombre>" (Java y Bedrock)
+  show-description: true     # 2ª línea del botón = primera parte del tooltip
+  back-label: "&e↩ &fVolver"
+  close-label: "&c✖ &fCerrar"
+  back-icon: "textures/ui/arrow_left"
+  close-icon: "textures/ui/cancel"
+  default-icon: ""           # textura si un material no tiene equivalente en Bedrock
+  icons: {}                  # cambiar iconos por material:  DIAMOND: "textures/items/emerald"
+
+# Colores de los paneles. "#RRGGBB" o "#AARRGGBB" (AA = transparencia).
+themes:
+  naranja:
+    border: "#FF8A1F"
+    background: "#24120A"
+    header: "#2E170B"
+    button: "#4A2814"
+    button-border: "#B4561A"
+    button-hover: "#FF9A2E"
+    button-hover-border: "#FFE0A0"
+    button-disabled: "#2B211C"
+    text: "&f"
+    corner: 0.05
+  hielo:
+    border: "#4FD8FF"
+    background: "#0B1A2A"
+    header: "#10243A"
+    button: "#16314D"
+    button-border: "#2C7FB8"
+    button-hover: "#4FD8FF"
+    button-hover-border: "#E0FAFF"
+    button-disabled: "#141E28"
+    text: "&f"
+    corner: 0.05
+  morado:
+    border: "#B266FF"
+    background: "#170B24"
+    header: "#21103A"
+    button: "#2D1748"
+    button-border: "#7A3FC0"
+    button-hover: "#C78BFF"
+    button-hover-border: "#F3E6FF"
+    button-disabled: "#1E1628"
+    text: "&f"
+    corner: 0.05
+  verde:
+    border: "#5BD12E"
+    background: "#0D1F0A"
+    header: "#13290E"
+    button: "#1C3D15"
+    button-border: "#3E8F22"
+    button-hover: "#8BEA5A"
+    button-hover-border: "#E6FFD6"
+    button-disabled: "#172015"
+    text: "&f"
+    corner: 0.05
+  rosa:
+    border: "#FF5FC8"
+    background: "#240A1C"
+    header: "#2E0E25"
+    button: "#4A1639"
+    button-border: "#B43A8C"
+    button-hover: "#FF8FDA"
+    button-hover-border: "#FFE3F6"
+    button-disabled: "#2B1C26"
+    text: "&f"
+    corner: 0.05
+  rojo:
+    border: "#FF4A4A"
+    background: "#240A0A"
+    header: "#2E0E0E"
+    button: "#4A1616"
+    button-border: "#B43030"
+    button-hover: "#FF7A6A"
+    button-hover-border: "#FFE0DA"
+    button-disabled: "#2B1C1C"
+    text: "&f"
+    corner: 0.05
+
+menus:
+  # Cada menú va en su propio archivo dentro de la carpeta holomenus/ (un .yml por menú,
+  # se pueden hacer subcarpetas). Los que pongas aquí también se cargan; si un menú está
+  # en los dos sitios, gana el de la carpeta.
+
+  # -------------------------------------------------------------------
+  # MENÚ PRINCIPAL (12 botones -> 2 páginas de 5x2 con ◀ ▶)
+  # -------------------------------------------------------------------
+  principal:
+    theme: naranja
+    title: "<gradient:#FFE29A:#FF8A1F><b>MI SERVIDOR</b></gradient>"
+    title-icon: ENDER_EYE
+    subtitle: "<#FFC266><b>Menú</b>"
+    columns: 5
+    rows: 2
+    bedrock-command: "menu"
+    buttons:
+      teleports:
+        icon: ENDER_PEARL
+        name: "Teleports"
+        tooltip: "&eTeletransportes a otros jugadores"
+        actions: ["[close]", "tpa"]
+      warps:
+        icon: COMPASS
+        name: "Warps"
+        tooltip: "&eLugares del servidor"
+        actions: ["[close]", "warps"]
+      tienda:
+        icon: { material: EMERALD, glow: true }
+        name: "Tienda"
+        tooltip: "&aTienda del servidor"
+        actions: ["[close]", "shop"]
+      kits:
+        icon: CHEST
+        name: "Kits"
+        tooltip: "&6Equipamiento y suministros"
+        actions: ["[open] kits"]
+      mascotas:
+        icon: BONE
+        name: "Mascotas"
+        tooltip: "&dTus mascotas"
+        actions: ["[open] mascotas"]
+      cajas:
+        icon: { material: ENDER_CHEST, glow: true }
+        name: "Cajas"
+        tooltip: "&dCajas misteriosas &8· &7mira lo que puedes ganar"
+        actions: ["[open] cajas"]
+      clanes:
+        icon: RED_BANNER
+        name: "Clan"
+        tooltip: "&cTu clan &8· &7miembros, casas, banco..."
+        actions: ["[open] clan"]
+      trabajos:
+        icon: IRON_PICKAXE
+        name: "Trabajos"
+        tooltip: "&eTrabajos &8· &7mira lo que paga cada uno"
+        actions: ["[open] trabajos"]
+      misiones:
+        icon: WRITABLE_BOOK
+        name: "Misiones"
+        tooltip: "&bMisiones del gremio"
+        actions: ["[open] misiones"]
+      cosmeticos:
+        icon: { material: ELYTRA, glow: true }
+        name: "Cosméticos"
+        tooltip: "&dAlas, auras, sombreros..."
+        actions: ["[open] cosmeticos"]
+      protecciones:
+        icon: BEACON
+        name: "Protecciones"
+        tooltip: "&bTus terrenos protegidos"
+        actions: ["[open] protecciones"]
+      premios:
+        icon: { material: NETHER_STAR, glow: true }
+        name: "Premios"
+        tooltip: "&dPremios diarios"
+        actions: ["[close]", "daily"]
+      ranking:
+        icon: GOLDEN_HELMET
+        name: "Ranking"
+        tooltip: "&6Los mejores jugadores"
+        actions: ["[close]", "top"]
+      reglas:
+        icon: BOOK
+        name: "Reglas"
+        tooltip: "&fNormativa general"
+        actions: ["[close]", "rules"]
+      discord:
+        icon: PAPER
+        name: "Discord"
+        tooltip: "&9Únete a la comunidad"
+        actions:
+          - "[close]"
+          - "[message] &9&lDISCORD &8» &fhttps://discord.gg/tu-invitacion"
+
+  # -------------------------------------------------------------------
+  # KITS (QsKit) -> un botón por kit, con su estado real
+  #   Disponible: icono normal · Cooldown: "⌚ 2h 5m" · Sin permiso / reclamado: apagado
+  #   Clic -> panel con los items del kit y el botón RECLAMAR
+  #   Al reclamar, el botón cambia solo a "⌚ tiempo"
+  # -------------------------------------------------------------------
+  kits:
+    theme: naranja
+    title: "<gradient:#FFE29A:#FF8A1F><b>MI SERVIDOR</b></gradient>"
+    title-icon: CHEST
+    subtitle: "<#FFC266><b>Kits"
+    columns: 5
+    rows: 2
+    back: principal
+    bedrock-command: "kits"
+    source: qskit
+    source-options:
+      kits: []                   # vacío = todos (orden alfabético) · o pon la lista: [inicio, vip, vip+]
+      click: preview             # preview = ver contenido + Reclamar · claim = reclamar directamente
+      hide-no-permission: false  # true = ocultar los kits sin permiso
+      span: 1
+
+  # -------------------------------------------------------------------
+  # CAJAS (QsCrates) -> un botón por caja con tus llaves
+  #   Clic -> panel con TODOS los premios y su probabilidad + botón ABRIR
+  # -------------------------------------------------------------------
+  cajas:
+    theme: morado
+    title: "<gradient:#F3E6FF:#B266FF><b>MI SERVIDOR</b></gradient>"
+    title-icon: ENDER_CHEST
+    subtitle: "<#D9B3FF><b>Cajas"
+    columns: 4
+    rows: 2
+    back: principal
+    source: qscrates
+    source-options:
+      crates: []                 # vacío = todas
+      hide-disabled: true
+
+  # -------------------------------------------------------------------
+  # MASCOTAS (QsPets) -> tus mascotas; la invocada brilla
+  #   Clic = invocar / guardar. Con show-locked salen también las que no tienes.
+  # -------------------------------------------------------------------
+  mascotas:
+    theme: hielo
+    title: "<gradient:#E0FAFF:#4FD8FF><b>MI SERVIDOR</b></gradient>"
+    title-icon: BONE
+    subtitle: "<#9BE8FF><b>Mascotas"
+    columns: 5
+    rows: 2
+    back: principal
+    bedrock-command: "mascota"
+    source: qspets
+    source-options:
+      show-locked: true
+      categories: []             # vacío = todas
+    buttons:
+      guardar:
+        icon: BARRIER
+        name: "Guardar"
+        tooltip: "&7Guardar la mascota invocada"
+        actions: ["[pet-store]"]
+      mochila:
+        icon: BUNDLE
+        name: "Mochila"
+        tooltip: "&7Abrir la mochila de tu mascota"
+        actions: ["[close]", "[command] mascota mochila"]
+      montar:
+        icon: SADDLE
+        name: "Montar"
+        tooltip: "&7Montar en tu mascota"
+        actions: ["[close]", "[command] mascota montar"]
+      completo:
+        icon: BOOK
+        name: "Más opciones"
+        tooltip: "&7Menú completo de QsPets"
+        actions: ["[close]", "[command] mascota"]
+
+  # -------------------------------------------------------------------
+  # CLAN (QsClan) -> botones que abren los menús de tu clan
+  #   "Mi clan" y "Banco" se actualizan solos (miembros, puntos, dinero)
+  # -------------------------------------------------------------------
+  clan:
+    theme: rojo
+    title: "<gradient:#FFE0DA:#FF4A4A><b>MI SERVIDOR</b></gradient>"
+    title-icon: RED_BANNER
+    subtitle: "<#FF9A8A><b>Clan"
+    columns: 4
+    rows: 2
+    back: principal
+    bedrock-command: "clan menu"
+    buttons:
+      info:
+        live: "clan:info"            # nombre, miembros, puntos y banco de tu clan
+        span: 2
+        actions: ["[clan-open] menu"]
+      banco:
+        live: "clan:bank"
+        actions: ["[clan-open] bank"]
+      miembros:
+        icon: PLAYER_HEAD
+        name: "Miembros"
+        tooltip: "&7Ver y administrar a los miembros"
+        actions: ["[clan-open] members"]
+      casas:
+        icon: RED_BED
+        name: "Casas"
+        tooltip: "&7Casas del clan"
+        actions: ["[clan-open] homes"]
+      roles:
+        icon: NAME_TAG
+        name: "Roles"
+        tooltip: "&7Rangos y permisos del clan"
+        actions: ["[clan-open] roles"]
+      baul:
+        icon: BARREL
+        name: "Baúl"
+        tooltip: "&7Baúl compartido del clan"
+        actions: ["[clan-open] vault"]
+      misiones:
+        live: "clan:gremio"          # tu rango del gremio
+        actions: ["[open] misiones"]
+      ranking:
+        icon: { material: GOLDEN_HELMET, glow: true }
+        name: "Ranking"
+        tooltip: "&6Los mejores clanes"
+        actions: ["[open] clanes"]
+
+  # -------------------------------------------------------------------
+  # MISIONES DEL GREMIO (QsClan) -> eliges rango o "Eventos especiales" y ves sus misiones
+  #   Iconos y estados (actual / completado / bloqueado) salen de plugins/QsClan/menus/gremio
+  #   Disponible -> clic para aceptar · En curso "▶ 3/10" · Cooldown "⌚ 2h" · Completada ✔
+  # -------------------------------------------------------------------
+  misiones:
+    theme: hielo
+    title: "<gradient:#E0FAFF:#4FD8FF><b>GREMIO</b></gradient>"
+    title-icon: WRITABLE_BOOK
+    subtitle: "<#9BE8FF><b>Misiones"
+    columns: 5
+    rows: 2
+    back: clan
+    bedrock-command: "gremio misiones"
+    source: qsclan
+    source-options:
+      type: ranks                # ranks = eliges un rango (o Eventos especiales) y luego ves sus misiones
+                                 # missions = directo a las misiones (rango: actual | todos | <id>)
+
+  # -------------------------------------------------------------------
+  # RANKING DE CLANES (QsClan)
+  # -------------------------------------------------------------------
+  clanes:
+    theme: rojo
+    title: "<gradient:#FFE0DA:#FF4A4A><b>CLANES</b></gradient>"
+    title-icon: GOLDEN_HELMET
+    subtitle: "<#FF9A8A><b>Ranking"
+    columns: 5
+    rows: 2
+    back: clan
+    source: qsclan
+    source-options:
+      type: clans
+      limit: 50
+
+  # -------------------------------------------------------------------
+  # TRABAJOS (qsjobs) -> un botón por trabajo; el tuyo brilla con nivel y XP
+  #   Clic -> panel con TODO lo que paga (bloques, mobs, pesca...) + UNIRSE / SALIR
+  # -------------------------------------------------------------------
+  trabajos:
+    theme: verde
+    title: "<gradient:#D9FFB3:#5BD12E><b>MI SERVIDOR</b></gradient>"
+    title-icon: IRON_PICKAXE
+    subtitle: "<#B8F28C><b>Trabajos"
+    columns: 5
+    rows: 2
+    back: principal
+    bedrock-command: "job"
+    source: qsjobs
+    source-options:
+      jobs: []                   # vacío = todos · o la lista: [minero, lenador]
+      click: preview             # preview = ver lo que paga · toggle = unirse/salir directo · detail = menú de qsjobs
+      hide-no-permission: false
+
+  # -------------------------------------------------------------------
+  # COSMÉTICOS (QsCosmetics) -> un botón por categoría
+  #   Clic -> los cosméticos de esa categoría; el que llevas puesto brilla
+  # -------------------------------------------------------------------
+  cosmeticos:
+    theme: rosa
+    title: "<gradient:#FFE3F6:#FF5FC8><b>MI SERVIDOR</b></gradient>"
+    title-icon: ELYTRA
+    subtitle: "<#FFB3E6><b>Cosméticos"
+    columns: 4
+    rows: 2
+    back: principal
+    bedrock-command: "cosmeticos"
+    source: qscosmetics
+    source-options:
+      categories: []             # vacío = todas las que tengan cosméticos
+      # category: alas           # pon esto para listar directamente los de una categoría
+    buttons:
+      quitar:
+        icon: BARRIER
+        name: "Quitar todo"
+        tooltip: "&7Quitarte todos los cosméticos"
+        actions: ["[cos-unequip] all"]
+      ocultar:
+        icon: ENDER_EYE
+        name: "Ocultar otros"
+        tooltip: "&7Ver / ocultar los cosméticos de los demás"
+        actions: ["[cos-hide]"]
+
+  # -------------------------------------------------------------------
+  # PROTECCIONES (QsProteccion) -> tus terrenos; clic = menú de acciones
+  # -------------------------------------------------------------------
+  protecciones:
+    theme: hielo
+    title: "<gradient:#E0FAFF:#4FD8FF><b>MI SERVIDOR</b></gradient>"
+    title-icon: BEACON
+    subtitle: "<#9BE8FF><b>Protecciones"
+    columns: 4
+    rows: 2
+    back: principal
+    bedrock-command: "misprote"
+    source: qsproteccion
+    source-options:
+      click: manage              # manage = menú de acciones · home = ir a la protección
+    buttons:
+      todas:
+        live: "prot:count"
+        pinned: true
+        actions: ["[prot-menu]"]
+      tienda:
+        icon: { material: EMERALD, glow: true }
+        name: "Comprar"
+        tooltip: "&aTienda de bloques de protección"
+        actions: ["[close]", "[command] tiendaprotecciones"]
+
+  # -------------------------------------------------------------------
+  # EJEMPLO: menú hecho a mano con botones "vivos"
+  #   /holomenu open recompensas
+  # -------------------------------------------------------------------
+  recompensas:
+    theme: naranja
+    title: "<gradient:#FFE29A:#FF8A1F><b>MI SERVIDOR</b></gradient>"
+    title-icon: NETHER_STAR
+    subtitle: "<#FFC266><b>Recompensas"
+    columns: 3
+    rows: 1
+    buttons:
+      kit_inicio:
+        live: "kit:inicio"           # icono / texto según el estado del kit
+        actions: ["[kit-claim] inicio"]
+      caja_basica:
+        live: "crate:basica"         # muestra tus llaves
+        actions: ["[open] crate:basica"]
+      mascota:
+        live: "pet:active"           # tu mascota invocada
+        actions: ["[open] mascotas"]
+
+
+# =====================================================================
+#  ASPECTO DE LAS INTEGRACIONES (todo opcional)
+#  Placeholders: kits {name} {kit} {time} {price} {items} {requirements}
+#                cajas {name} {crate} {keys} {price} {rewards}
+#                mascotas {name} {level} {max} {rarity} {xp}
+# =====================================================================
+integrations:
+  qskit:
+    enabled: true
+    # Panel "contenido del kit" ([open] kit:<kit>)
+    preview-menu:
+      theme: naranja
+      title: "<gradient:#FFE29A:#FF8A1F><b>KITS</b></gradient>"
+      title-icon: CHEST
+      subtitle: "<#FFC266><b>{name}</b> <gray>· {items} items"
+      columns: 5
+      rows: 2
+    # Botones de la lista de kits
+    states:
+      available:     { label: "&a{name}", tooltip: "&a¡Disponible! &8· &7Clic para ver lo que trae" }
+      cooldown:      { label: "&e⌚ {time}", tooltip: "&e{name} &7estará disponible en &f{time}" }
+      no-permission: { label: "&7{name}", tooltip: "&cNo tienes permiso para el kit &f{name}" }
+      claimed:       { label: "&7{name}", tooltip: "&7Ya reclamaste el kit &f{name}" }
+      requirements:  { label: "&6{name}", tooltip: "&6Te faltan requisitos: {requirements}" }
+    # Botón RECLAMAR del panel de contenido
+    claim-button:
+      span: 2
+      available:     { label: "&a&l✔ RECLAMAR", icon: LIME_DYE }
+      cooldown:      { label: "&e⌚ {time}", icon: CLOCK }
+      no-permission: { label: "&c✖ Sin permiso", icon: BARRIER }
+      claimed:       { label: "&7✔ Reclamado", icon: GRAY_DYE }
+      requirements:  { label: "&6✖ Requisitos", icon: REDSTONE }
+
+  qscrates:
+    enabled: true
+    sort: rare-first           # none | rare-first | common-first
+    dim-without-keys: false    # apagar las cajas de las que no tienes llaves
+    preview-menu:
+      theme: morado
+      title: "<gradient:#F3E6FF:#B266FF><b>CAJAS</b></gradient>"
+      title-icon: ENDER_CHEST
+      subtitle: "{name} <gray>· {rewards} premios"
+      columns: 5
+      rows: 2
+    button:
+      label: "{name}"
+      tooltip: "&7Llaves: &e{keys} &8· &7Clic para ver los premios"
+    open-button:
+      span: 2
+      icon: TRIPWIRE_HOOK
+      with-keys: { label: "&a&l✔ ABRIR &7({keys})" }
+      no-keys:   { label: "&c✖ Sin llaves", tooltip: "&cNo tienes llaves de &f{name}" }
+    # Iconos bonitos por caja (Nexo / item-model). Si no, se usa el "material" de la caja.
+    icons: {}
+      # basica: { nexo: "caja_basica" }
+      # legendaria: { material: PAPER, item-model: "nexo:caja_legendaria" }
+
+  qspets:
+    enabled: true
+    active: { label: "&a● {name}", tooltip: "&a{name} &7Nv.&e{level} &8· &aInvocada &8· &7Clic para guardar" }
+    stored: { label: "&f{name}", tooltip: "&f{name} &7Nv.&e{level} &8· &7Clic para invocar" }
+    locked: { label: "&8{name}", tooltip: "&cNo tienes esta mascota &8· &7Rareza: &f{rarity}" }
+
+  # Placeholders: clan {name} {owner} {members} {max} {points} {kills} {deaths} {balance} {role}
+  #               gremio {rank} {level} {xp} {reputation} {done}
+  #               misiones {name} {progress} {total} {time} {reward} {reason}
+  qsclan:
+    enabled: true
+    info:    { label: "&6{name}", tooltip: "&7Miembros &f{members}/{max} &8· &7Puntos &b{points} &8· &7Banco &e${balance}" }
+    bank:    { label: "&e${balance}", tooltip: "&7Banco del clan &f{name}&7: &e${balance}" }
+    gremio:  { label: "{rank}", tooltip: "&7Rango {rank} &8· &7Reputación &d{reputation} &8· &7Misiones &a{done}" }
+    no-clan: { label: "&7Sin clan", tooltip: "&7No estás en un clan &8· &f/clan crear <nombre>", message: "&cNo estás en un clan." }
+    clan-list: { label: "&6{name} &7{points}", tooltip: "&6{name} &8· &7Líder &f{owner} &8· &7Miembros &f{members}/{max} &8· &b{points} pts" }
+    missions:
+      reward-prefix: "&7Premio: "
+      available: { label: "&f{name}", tooltip: "&f{name} &8· &7{reward} &8· &aClic para aceptar" }
+      active:    { label: "&e▶ {progress}/{total}", tooltip: "&f{name} &8· &eEn curso {progress}/{total} &8· &7{reward}" }
+      cooldown:  { label: "&7⌚ {time}", tooltip: "&f{name} &8· &7Disponible en &e{time}" }
+      completed: { label: "&a✔ {name}", tooltip: "&f{name} &8· &aCompletada" }
+      expired:   { label: "&c✖ {name}", tooltip: "&f{name} &8· &cExpiró &8· &7Clic para reintentar" }
+      locked:    { label: "&8✖ {name}", tooltip: "&f{name} &8· &c{reason}" }
+
+  # Placeholders: {name} {level} {max} {xp} {required} {bar} {jobs} {max_jobs}
+  #   pagos: {action} {target} {money} {xp}
+  qsjobs:
+    enabled: true
+    sort: money                  # money | xp | none  (orden del panel "lo que paga")
+    max-entries: 120
+    preview-menu:
+      theme: verde
+      title: "<gradient:#D9FFB3:#5BD12E><b>TRABAJOS</b></gradient>"
+      title-icon: IRON_PICKAXE
+      subtitle: "<#B8F28C><b>{name}</b> <gray>· Nv.{level}"
+      columns: 5
+      rows: 2
+      back: trabajos
+    states:
+      working:       { label: "&a● {name} &7Nv.{level}", tooltip: "&f{name} &7Nv.&e{level} {bar} &7{xp}/{required} XP" }
+      available:     { label: "&f{name}", tooltip: "&f{name} &8· &7Clic para ver lo que paga" }
+      no-permission: { label: "&8{name}", tooltip: "&cNo tienes permiso para &f{name}" }
+    pay: { label: "&a${money}", tooltip: "&7{action} &f{target} &8· &a${money} &8· &b+{xp} XP" }
+    toggle-button:
+      span: 2
+      join:          { label: "&a&l✔ UNIRSE", icon: LIME_DYE }
+      leave:         { label: "&c✖ SALIR", icon: RED_DYE }
+      full:          { label: "&7Máx. {max_jobs} trabajos", icon: GRAY_DYE }
+      no-permission: { label: "&c✖ Sin permiso", icon: BARRIER }
+
+  # Placeholders: {name} {category} {equipped} {count}
+  qscosmetics:
+    enabled: true
+    hide-locked: false           # true = no mostrar los cosméticos sin permiso
+    category-menu:
+      theme: rosa
+      title: "<gradient:#FFE3F6:#FF5FC8><b>COSMÉTICOS</b></gradient>"
+      subtitle: "<#FFB3E6><b>{category}"
+      columns: 5
+      rows: 2
+      back: cosmeticos
+    categories:
+      alas:     { name: "Alas", icon: ELYTRA }
+      cabeza:   { name: "Cabeza", icon: GOLDEN_HELMET }
+      aura:     { name: "Auras", icon: BLAZE_POWDER }
+      estela:   { name: "Estelas", icon: LEATHER_BOOTS }
+      sombrero: { name: "Sombreros", icon: CARVED_PUMPKIN }
+      muerte:   { name: "Muertes", icon: SKELETON_SKULL }
+    states:
+      equipped:  { label: "&a● {name}", tooltip: "&a{name} &8· &aPuesto &8· &7Clic para quitar" }
+      available: { label: "&f{name}", tooltip: "&f{name} &8· &7Clic para ponértelo" }
+      locked:    { label: "&8{name}", tooltip: "&8{name} &8· &cBloqueado" }
+
+  # Placeholders: {name} {id} {role} {level} {world} {x} {y} {z} {members} {count}
+  qsproteccion:
+    enabled: true
+    region: { label: "&e{name}", tooltip: "&e{name} &8· &7{role} &8· &7Nv.&f{level} &8· &7{world} &f{x} {y} {z}" }
+    count:  { label: "&b{count} protecciones", tooltip: "&7Clic para el menú completo de protecciones" }

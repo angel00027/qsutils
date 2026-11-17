@@ -1,0 +1,105 @@
+# -------------------------------------------------------------------
+# EJEMPLO DE VISTA PREVIA 3D  ->  /holomenu open modelos
+#   Mira un botón y a la izquierda aparece su mob o su modelo girando,
+#   con el título y la descripción. Los 5 primeros son mobs vanilla y
+#   los 3 últimos modelos de BetterModel (cambia los nombres por los tuyos).
+# -------------------------------------------------------------------
+modelos:
+  theme: naranja
+  title: "<gradient:#FFE29A:#FF8A1F><b>BESTIARIO</b></gradient>"
+  title-icon: SPYGLASS
+  subtitle: "&7Mira un botón para ver el modelo"
+  columns: 4
+  rows: 2
+  preview-side: left
+  preview-width: 1.9
+  preview:
+    entity: ALLAY
+    title: "&b&lAllay"
+    description:
+      - "&7Mira un botón de la"
+      - "&7derecha para cambiar"
+  buttons:
+    zombi:
+      icon: ZOMBIE_HEAD
+      name: "Zombi"
+      tooltip: "&2Zombi &8· &7mob vanilla"
+      preview:
+        entity: ZOMBIE
+        title: "&2&lZombi"
+        description:
+          - "&7Vida: &c20 ❤"
+          - "&7Sale de noche y en cuevas"
+          - "&7Se quema con el sol"
+    creeper:
+      icon: CREEPER_HEAD
+      name: "Creeper"
+      tooltip: "&aCreeper &8· &7mob vanilla"
+      preview:
+        entity: CREEPER
+        title: "&a&lCreeper"
+        description:
+          - "&7Vida: &c20 ❤"
+          - "&7Explota si se acerca"
+    lobo:
+      icon: BONE
+      name: "Lobo"
+      tooltip: "&fLobo &8· &7mob vanilla"
+      preview:
+        entity: WOLF
+        title: "&f&lLobo"
+        description:
+          - "&7Se domestica con huesos"
+          - "&7Defiende a su dueño"
+    ajolote:
+      icon: AXOLOTL_BUCKET
+      name: "Ajolote"
+      tooltip: "&dAjolote &8· &7mob vanilla (bebé)"
+      preview:
+        entity: AXOLOTL
+        baby: true
+        title: "&d&lAjolote"
+        description:
+          - "&7Vive en cuevas frondosas"
+          - "&7Ayuda bajo el agua"
+    golem:
+      icon: IRON_BLOCK
+      name: "Gólem"
+      tooltip: "&7Gólem de hierro &8· &7mob vanilla"
+      preview:
+        entity: IRON_GOLEM
+        rotate: 1.0
+        title: "&7&lGólem de hierro"
+        description:
+          - "&7Vida: &c100 ❤"
+          - "&7Protege las aldeas"
+    buho:
+      icon: FEATHER
+      name: "Búho"
+      tooltip: "&6Búho &8· &7modelo de BetterModel"
+      preview:
+        model: "forestpets_owl"
+        title: "&6&lBúho"
+        description:
+          - "&7Mascota del bosque"
+          - "&7Modelo de BetterModel"
+    conejo:
+      icon: CARROT
+      name: "Conejo"
+      tooltip: "&eConejo &8· &7modelo de BetterModel"
+      preview:
+        model: "forestpets_rabbit"
+        title: "&e&lConejo"
+        description:
+          - "&7Mascota del bosque"
+          - "&7Modelo de BetterModel"
+    quesito:
+      icon: HONEYCOMB
+      name: "Quesito"
+      tooltip: "&eQuesito &8· &7modelo de BetterModel"
+      preview:
+        model: "quesito"
+        title: "&e&lQuesito"
+        description:
+          - "&7Peluche"
+          - "&7Modelo de BetterModel"

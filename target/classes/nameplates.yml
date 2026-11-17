@@ -1,0 +1,58 @@
+# =====================================================================
+#  PLACAS DE NOMBRE (nameplates) - QSUtils
+# =====================================================================
+# Lo que ven los DEMÁS jugadores encima de tu cabeza.
+#   Java    -> ve la placa con imagen e iconos (van dentro del pack de Nexo)
+#   Bedrock -> ve el mismo texto con fondo normal (sin imágenes)
+#
+# Guía completa (placeholders, iconos, cómo añadir cosas): nameplates/GUIA.txt
+#
+# Comandos: /placa (menú), /placa set <placa>, /placa quitar, /placa ver
+#           /placa iconos (ver iconos), /placa ayuda (placeholders)
+# Admin:    /placa reload, /placa set <placa> <jugador>
+# Permisos de cada placa: qsutils.nameplate.estilo.<id>  (o el de su estilo.yml)
+#                         qsutils.nameplate.estilo.*  = todas
+# =====================================================================
+
+activado: true
+
+# Texto del nombre (la línea que lleva la placa).
+# Acepta &colores, &#RRGGBB, MiniMessage, PlaceholderAPI, {placeholders} de qsutils y <icono:nombre>.
+#   {rango} = prefijo de LuckPerms (vía Vault)   {jugador} = nombre
+# Ejemplos:
+#   '{rango} &f{jugador}'
+#   '{rango} &f{jugador} &7[{ping_color}{ping}ms&7]'
+#   '<icono:corona> &f{jugador}'
+formato: '{rango} &f{jugador}'
+
+# Líneas extra encima de la placa, las ven todos (vacío [] = ninguna). Ejemplos:
+#   - '<icono:corazon> &c{vida}&7/&c{vida_max}'
+#   - '<icono:estrella> &aNivel {nivel}'
+#   - '<icono:moneda> &e{dinero}'
+lineas-arriba:
+  - '<icono:corazon> &c{vida}&7/&c{vida_max}'
+
+# Placa para quien no eligió ninguna ('' = sin placa, solo texto)
+placa-por-defecto: ''
+
+# Ocultar el nombre normal de Minecraft (si no, se verían los dos)
+ocultar-nombre-normal: true
+
+# ¿Ver tu propia placa siempre? (con false solo la ves con /placa ver)
+verse-a-si-mismo: false
+
+# Altura sobre la cabeza (bloques)
+altura: 0.25
+
+# Cada cuántos ticks se actualizan los placeholders (20 = 1 segundo)
+actualizar-texto-ticks: 10
+
+# Fondo cuando NO hay placa: alfa,rojo,verde,azul (64,0,0,0 = como el de Minecraft)
+fondo-sin-placa: 64,0,0,0
+sombra-texto: true
+
+# Multiplicador de la distancia a la que se ve (1 = normal)
+distancia-vista: 1
+
+# Segundos que dura /placa ver
+segundos-vista-previa: 5

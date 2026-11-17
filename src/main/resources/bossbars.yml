@@ -1,0 +1,73 @@
+# =====================================================================
+#  BOSSBARS / HUD - QSUtils
+# =====================================================================
+# Guía completa (placeholders, iconos, cómo añadir cosas): nameplates/GUIA.txt
+#
+# Hay dos tipos de bossbar:
+#
+#  1) HUD con cajitas (como "Hora | Ubicación | Clima"):
+#       elementos:       lista; cada uno es una cajita con su icono y texto
+#       estilo-cajas:    placa de fondo de cada cajita (carpeta de nameplates/estilos)
+#       separacion:      píxeles entre cajitas
+#     Un elemento también puede tener permiso:
+#       - texto: '<icono:corona> {rango}'
+#         permiso: 'grupo.vip'
+#
+#  2) Textos que van rotando:
+#       textos:          lista de {duracion (ticks, -1 = fijo), texto}
+#       placa:           placa detrás del texto ('' = ninguna)
+#
+# Comunes:
+#   color:        PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+#   estilo-barra: PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
+#   progreso:     número 0-1 (o 0-100), placeholder o "a/b" ('{vida}/{vida_max}')
+#   permiso:      '' = todos        mundos: [] = todos
+#
+# Textos: &colores, &#RRGGBB, MiniMessage, PlaceholderAPI, {placeholders} de qsutils,
+#         <icono:nombre>, <placa:id>texto</placa>, <espacio:N>, <glyph:...> de Nexo.
+#
+# Comandos: /qsbar (ocultar/mostrar tus bossbars), /qsbar reload
+# =====================================================================
+
+activado: true
+
+# Cada cuántos ticks se actualizan
+intervalo-ticks: 10
+
+pack:
+  # Color de barra que se vuelve INVISIBLE (solo se ve el texto/cajitas).
+  # Usa ese color en tus HUD. '' = ninguno.
+  # OJO: afecta a TODAS las bossbars de ese color del servidor (también de otros plugins).
+  # Tras cambiarlo: /qsbar reload y /nexo reload all
+  barra-invisible: YELLOW
+
+# Nombre que muestra {mundo} para cada mundo (si no está, sale el nombre de la carpeta)
+nombres-mundos:
+  world: 'Overworld'
+  world_nether: 'Nether'
+  world_the_end: 'End'
+
+bossbars:
+  hud:
+    color: YELLOW          # = pack.barra-invisible -> no se ve la barra
+    progreso: '0'
+    estilo-cajas: hud
+    separacion: 4
+    elementos:
+      - '<icono:corona> &f{grupo}'
+      - '<icono:moneda> &e{dinero}'
+      - '<icono:ping> {ping_color}{ping}ms'
+      - '<icono:reloj> &e{hora}'
+      - '<icono:mundo> &f{mundo} &7({x}, {y}, {z})'
+      - '{clima_icono} &f{clima}'
+
+  # Ejemplo de textos rotando (descomenta para usarlo)
+  # avisos:
+  #   color: YELLOW
+  #   progreso: '1'
+  #   placa: oro
+  #   textos:
+  #     - duracion: 200
+  #       texto: '&6¡Bienvenido &e{jugador}&6!'
+  #     - duracion: 200
+  #       texto: '&fJugadores conectados: &a{online}'

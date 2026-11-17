@@ -1,0 +1,107 @@
+# =========================================================
+# 🔹 CRAFTEOS (recetas del menu /qsutils craft)
+# =========================================================
+# Se pueden editar aqui a mano o con el menu del juego:
+#   /qsutils craftadmin
+#
+# Cada receta pide MATERIALES del inventario y opcionalmente
+# DINERO (Vault) y/o un PERMISO. No se agregan a la mesa de
+# crafteo de Minecraft.
+#
+# result y cada ingredient aceptan:
+#   MATERIAL                 -> item vanilla (ej: IRON_INGOT)
+#   MATERIAL:cantidad        -> en ingredientes
+#   elevator:<id>            -> bloque de ascensor (elevator.blocks)
+#   saved:<id>               -> item guardado con /qsutils saveitem <id>
+#   base64:<datos>           -> item custom serializado en base64
+#
+# Para ingredientes la cantidad va SIEMPRE al final:
+#   base64:<datos>:<cantidad>
+#   saved:<id>:<cantidad>
+#
+# POSICIONES: el editor (/qsutils craftadmin) guarda cada ingrediente
+# en su ranura exacta usando el formato con indices (0-8):
+#   ingredients:
+#     0: "IRON_INGOT:8"
+#     4: "DIAMOND:2"
+# El formato de lista (como en los ejemplos de abajo) tambien se
+# soporta y se coloca en orden desde la primera ranura.
+#
+# REQUISITOS (PlaceholderAPI): condiciones ADEMAS de los materiales,
+# el dinero y el permiso. Se escriben como lista de strings:
+#   requirements:
+#     - "%statistic_mine_block:stone% >= 100"
+#     - "%statistic_player_kills% >= 10"
+# Formato: <placeholder> <operador> <valor>
+# Operadores: >=  <=  >  <  ==  !=  =
+# Para mostrar un texto bonito al jugador usa "|":
+#     - "&7Pica 100 piedra | %statistic_mine_block:stone% >= 100"
+#
+# Booleanos y TEXTO: los placeholders que devuelven true/false o texto
+# se comparan con == / != (ya sean numeros o texto):
+#     - "%vault_jailed% == false"
+#     - "%statistic_sleep_in_bed% == true"
+#     - "%some_option% != none"
+# Sin operador = condicion verdadero/falso: se cumple si devuelve algo
+# como true / yes / si / 1 / o cualquier texto no vacio. Ej:
+#     - "%statistic_sleep_in_bed%"
+# El jugador ve cada requisito con pistita verde/roja y su progreso.
+# Requiere PlaceholderAPI (papi ecloud download Statistic).
+#
+# time: acepta segundos o unidades (o combinaciones):
+#   time: 30        # 30 segundos
+#   time: 5m        # 5 minutos
+#   time: "1h 30m"  # 1 hora y 30 minutos
+#   time: 3d        # 3 dias
+#   time: 1mes      # 1 mes
+#   time: 1año      # 1 año
+#   time: 0         # entrega inmediata
+# Si es mayor que 0, al craftear NO se entrega el item al momento:
+# se consume todo y el jugador debe volver al menu a RECLAMARLO
+# cuando pase el tiempo.
+#
+# TIP: el menu /qsutils craftadmin toma el item que sostienes
+# y lo guarda automaticamente como base64, asi puedes agregar
+# items custom (de otros plugins, con NBT, etc.) sin pegar nada.
+title: "&8Crafteos"
+
+recipes:
+
+  ascensor_hierro:
+    enabled: true
+    # permiso necesario ("" = cualquiera)
+    permission: "qsutils.craft.ascensor_hierro"
+    # dinero necesario (requiere Vault). 0 = gratis
+    price: 100.0
+    # segundos de espera antes de poder reclamar (0 = inmediato)
+    time: 60
+    result: "elevator:ascensor_hierro"
+    ingredients:
+      - "IRON_INGOT:8"
+    requirements:
+      - "&7Pica &f100&7 bloques de piedra | %statistic_mine_block:stone% >= 100"
+      - "%statistic_player_kills% >= 5"
+
+  # Ejemplo con item guardado exacto (saveitem), entrega inmediata
+  cristal_nexo:
+    enabled: false
+    permission: "qsutils.craft.cristal_nexo"
+    price: 50.0
+    time: 0
+    result: "saved:cristal"
+    ingredients:
+      - "DIAMOND:2"
+      - "EMERALD:1"
+
+messages:
+  # Entrega inmediata (time: 0)
+  crafted: "&aCrafteado: &f{result}"
+  # Al iniciar un crafteo con tiempo
+  started: "&aCrafteo iniciado: &f{result}&a. Estará listo en &f{time}&a."
+  # Al intentar reclamar todavia no listo
+  in-progress: "&eTu crafteo sigue en proceso: &f{time}&e restante."
+  # Al reclamar el item ya listo
+  claimed: "&aReclamado: &f{result}"
+  no-requirements: "&cNo cumples los requisitos."
+  # Cuando el inventario esta lleno (no se entrega hasta tener espacio)
+  inventory-full: "&cTu inventario está lleno. Libera un espacio para continuar."

@@ -1,0 +1,60 @@
+# =====================================================================
+#  TABLIST - QSUtils
+# =====================================================================
+# Textos: &colores, &#RRGGBB, MiniMessage, PlaceholderAPI, {placeholders} de qsutils
+#         (/placa ayuda), <icono:nombre>, <placa:id>texto</placa>, <espacio:N>
+# {titulo} = el frame actual de titulo-animado.
+# Placeholders de la cabecera/pie: del jugador que mira la lista.
+# Después de cambiar este archivo: /chat reload  (o /chat admin -> Recargar)
+# =====================================================================
+
+activado: true
+
+# Cada cuántos ticks se actualiza (20 = 1 segundo). Es también la velocidad de la animación.
+intervalo-ticks: 10
+
+titulo-animado:
+  - '<gradient:#FFE27A:#FF8A1F>&l✦ MI SERVIDOR ✦</gradient>'
+  - '<gradient:#FF8A1F:#FFE27A>&l✦ MI SERVIDOR ✦</gradient>'
+  - '<gradient:#FFE27A:#FFFFFF>&l✦ MI SERVIDOR ✦</gradient>'
+  - '<gradient:#FFFFFF:#FFE27A>&l✦ MI SERVIDOR ✦</gradient>'
+
+cabecera:
+  - ''
+  - '{titulo}'
+  - '&7Bienvenido, &f{jugador}'
+  - ''
+  - '<icono:jugadores> &fConectados: &a{online}&7/&a{max_jugadores}    <icono:ping> &fPing: {ping_color}{ping}ms'
+  - '&8&m                                                  '
+
+pie:
+  - '&8&m                                                  '
+  - '<icono:corona> &fRango: &e{grupo}    <icono:moneda> &fDinero: &e{dinero}'
+  - '<icono:mundo> &fMundo: &a{mundo}    <icono:reloj> &fHora: &e{hora}'
+  - ''
+  - '&7TPS: &a{tps}   &8|   &7Usa &e/chat &7para personalizar tu chat'
+  - ''
+
+# Cómo se ve cada jugador en la lista (lo ven todos).
+# Evita <icono:...> aquí: en Bedrock saldría un cuadrado.
+formato-nombre: '{rango} &f{jugador} &8| {ping_color}{ping}ms'
+
+# Orden de la lista: grupos de LuckPerms de arriba abajo (los demás, al final).
+# Necesita Paper 1.21.2 o más nuevo.
+orden-grupos:
+  - 'owner'
+  - 'administrador'
+  - 'moderador'
+  - 'staff'
+  - 'helper'
+  - 'constructor'
+  - 'fundador'
+  - 'funadoog'
+  - 'premium'
+  - 'vip+'
+  - 'vip'
+  - 'funado'
+  - 'leyenda'
+  - 'migajero'
+  - 'veterano'
+  - 'default'

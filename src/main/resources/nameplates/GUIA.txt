@@ -1,0 +1,195 @@
+=====================================================================
+  GUIA: PLACAS, HUD (BOSSBAR), ICONOS, CHAT Y TABLIST - QSUtils
+=====================================================================
+(Este archivo se regenera solo al arrancar: no lo edites, cópialo si
+ quieres apuntar cosas.)
+
+Archivos:
+  plugins/qsutils/nameplates.yml          -> lo que se ve encima de la cabeza
+  plugins/qsutils/bossbars.yml            -> HUD de arriba y bossbars
+  plugins/qsutils/nameplates/estilos/     -> placas / cajitas (imágenes)
+  plugins/qsutils/nameplates/iconos/      -> iconos (imágenes)
+  plugins/qsutils/chat.yml                -> chat, tags, colores, canales, anuncios
+  plugins/qsutils/tablist.yml             -> tablist (TAB)
+
+Después de CUALQUIER cambio:
+  /placa reload          (recarga todo; si cambiaste imágenes avisa)
+  /nexo reload all       (solo si cambiaste/añadiste imágenes: así los
+                          jugadores de Java descargan el pack nuevo)
+
+---------------------------------------------------------------------
+1) QUÉ PUEDES ESCRIBIR EN CUALQUIER TEXTO
+---------------------------------------------------------------------
+  &a &l ...            colores y formato clásico
+  &#FF8800             color hexadecimal
+  <gradient:red:blue>  MiniMessage
+  %algo_de_papi%       cualquier placeholder de PlaceholderAPI
+  {placeholder}        placeholders propios de qsutils (lista abajo)
+  <icono:nombre>       un icono de nameplates/iconos/nombre.png
+  <placa:id>texto</placa>  texto dentro de una cajita del estilo <id>
+  <espacio:N>          N píxeles de espacio (negativo = hacia atrás)
+  <glyph:id>           glifos de Nexo
+
+  Bedrock no ve imágenes: los iconos desaparecen y las cajitas se
+  muestran como texto normal.
+
+---------------------------------------------------------------------
+2) PLACEHOLDERS PROPIOS (no necesitan PlaceholderAPI)
+---------------------------------------------------------------------
+  {jugador}        nombre del jugador
+  {dinero}         dinero abreviado (12.5K, 3.1M)  -> Vault + plugin de economía
+  {dinero_exacto}  dinero completo (12,500.00)
+  {rango}          prefijo del rango de LuckPerms   -> Vault + LuckPerms
+  {sufijo}         sufijo del rango
+  {grupo}          grupo principal (Vip, Admin...)
+  {ping}           ping en ms
+  {ping_color}     &a (bueno) / &e (medio) / &c (malo), ponlo antes de {ping}
+  {mundo}          nombre del mundo (se cambia en bossbars.yml -> nombres-mundos)
+  {x} {y} {z}      coordenadas
+  {hora}           hora del mundo 7:00 AM      {hora24}  07:00
+  {clima}          Despejado / Lluvia / Tormenta
+  {clima_icono}    icono sol, luna o lluvia según clima y hora
+  {vida} {vida_max} {comida} {nivel}
+  {asesinatos} {muertes}
+  {online} {max_jugadores} {tps}
+
+  En el juego: /placa ayuda  (muestra esta lista)
+
+  ¿Necesitas otra cosa? Usa cualquier placeholder de PlaceholderAPI:
+    /papi ecloud download <Expansión>   y   /papi reload
+  Ej.: %statistic_time_played%, %clan_name%, etc.
+
+---------------------------------------------------------------------
+3) PONER COSAS ENCIMA DE LA CABEZA (lo ven los demás)  nameplates.yml
+---------------------------------------------------------------------
+  formato: '{rango} &f{jugador}'               <- línea con la placa
+  lineas-arriba:                               <- líneas por encima
+    - '<icono:corazon> &c{vida}&7/&c{vida_max}'
+    - '<icono:estrella> &aNivel {nivel}'
+
+  Para quitar la vida: lineas-arriba: []
+
+---------------------------------------------------------------------
+4) AÑADIR UNA CAJITA AL HUD DE ARRIBA   bossbars.yml
+---------------------------------------------------------------------
+  Añade una línea en bossbars -> hud -> elementos:
+
+    elementos:
+      - '<icono:moneda> &e{dinero}'
+      - '<icono:calavera> &c{muertes}'        <- nueva
+
+  Solo para algunos (con permiso):
+      - texto: '<icono:corona> &6VIP'
+        permiso: 'grupo.vip'
+
+  Cambiar el fondo de las cajitas: estilo-cajas: hud  (o oro, hielo...)
+  Separación entre cajitas: separacion: 4
+
+  La barra de color no se ve porque su color (YELLOW) es el de
+  pack.barra-invisible. Si cambias uno, cambia el otro.
+
+  Otra bossbar más (otra fila): copia el bloque "hud" con otro nombre.
+
+---------------------------------------------------------------------
+5) AÑADIR UN ICONO NUEVO
+---------------------------------------------------------------------
+  1. Haz un PNG (recomendado 9x9 o 16x16 px, fondo transparente).
+  2. Guárdalo en nameplates/iconos/  con un nombre sin espacios,
+     ej.: diamante.png
+  3. /placa reload  y  /nexo reload all
+  4. Úsalo en cualquier texto: <icono:diamante>
+  Ver todos los iconos en el juego: /placa iconos
+  Tamaño: nameplates/iconos/iconos.yml (altura / ascent)
+
+  Iconos que vienen: moneda corona ping reloj mundo sol luna lluvia
+  corazon jugadores estrella espada calavera fuego diamante rayo flor
+  copo nota trofeo escudo
+  (si borras uno de los que vienen, no se vuelve a crear)
+
+---------------------------------------------------------------------
+6) AÑADIR UNA PLACA / CAJITA NUEVA
+---------------------------------------------------------------------
+  1. Crea la carpeta nameplates/estilos/<id>/  (ej. estilos/fuego/)
+  2. Dentro, 3 imágenes del mismo alto (16 px recomendado):
+       izquierda.png   borde izquierdo
+       centro.png      trozo del medio (se repite según el largo del texto)
+       derecha.png     borde derecho
+  3. Opcional estilo.yml (copia uno de otra placa):
+       nombre, permiso, color-texto, relleno, altura, ascent, icono
+  4. /placa reload  y  /nexo reload all
+  Permiso para usarla: qsutils.nameplate.estilo.<id>
+  También sirve de fondo en el HUD: estilo-cajas: <id>
+  o en un texto: <placa:<id>>hola</placa>
+
+---------------------------------------------------------------------
+7) CHAT   chat.yml   (después: /chat reload)
+---------------------------------------------------------------------
+  Jugadores:  /chat (menú)   /tags   /chatcolor   /canal
+  Staff:      /chat admin -> silenciar, limpiar, modo lento, anuncios,
+              enviar anuncio, tablist on/off, recargar
+
+  Formato:  formatos -> defecto -> formato
+     '{tag}{rango} {nombre} &8» &f{mensaje}'
+     {tag} = tag elegido   {nombre} = nombre con hover y click
+     {mensaje} = lo que escribió   + cualquier {placeholder} de arriba
+  Formato distinto para un grupo: copia "staff" con otro permiso
+  (se usa el PRIMERO cuyo permiso tenga el jugador).
+  Hover del nombre: hover-nombre (líneas)
+  Click del nombre: click-nombre: 'sugerir:/msg {jugador} '
+                    (sugerir: ejecutar: url: copiar:)
+
+  AÑADIR UN TAG:  chat.yml -> tags
+    fantasma:
+      nombre: '&fFantasma'
+      tag: '<icono:fantasma>'          <- un icono (sección 5) o texto
+      material: GHAST_TEAR             <- item del menú
+      descripcion: ['&7Buuu']
+    Sin "permiso:" necesita qsutils.chat.tag.fantasma
+      /lp group vip permission set qsutils.chat.tag.fantasma
+    Con permiso: '' lo puede usar todo el mundo.
+    Tags con placa: tag: '<placa:oro>&6&lPRO</placa>'
+
+  AÑADIR UN COLOR:  chat.yml -> colores   (igual que los tags)
+      color: '&b'  o  '<gradient:#FF0000:#0000FF>'  o  '<rainbow>'
+    Permiso: qsutils.chat.color.<id>
+
+  CANALES:  chat.yml -> canales
+    global   todos (por defecto)
+    staff    permiso qsutils.chat.staff; atajo: "#mensaje"
+    aventura no se escribe y no ves a nadie: solo anuncios
+    Para un chat local: descomenta "local" (radio en bloques).
+
+  En los mensajes:  :corazon: -> icono    @Jugador -> mención con sonido
+                    &colores solo con qsutils.chat.colores
+
+  ANUNCIOS:  chat.yml -> anuncios -> mensajes
+    nuevo:
+      - '<centrar>&e&lTÍTULO'
+      - '<centrar>&7Texto con <click:open_url:'https://tuweb.com'>&b&nenlace</click>'
+    Enviar ya: /chat anuncio nuevo   o   /chat anuncio texto libre...
+
+---------------------------------------------------------------------
+8) TABLIST   tablist.yml   (después: /chat reload)
+---------------------------------------------------------------------
+  cabecera / pie:   líneas con placeholders (del que mira la lista)
+  titulo-animado:   frames que van cambiando; úsalo con {titulo}
+  formato-nombre:   cómo sale cada jugador en la lista
+  orden-grupos:     grupos de LuckPerms de arriba abajo
+  No pongas <icono:...> en formato-nombre (Bedrock ve un cuadrado);
+  en cabecera/pie sí, Bedrock no los ve pero no molestan.
+
+---------------------------------------------------------------------
+9) PROBLEMAS
+---------------------------------------------------------------------
+  - Veo cuadrados raros en vez de imágenes -> falta /nexo reload all
+    o el jugador rechazó el resource pack.
+  - {rango} sale vacío -> el grupo no tiene prefijo en LuckPerms:
+      /lp group vip meta setprefix 100 "&6[VIP] "
+  - {dinero} sale 0 -> no hay plugin de economía con Vault.
+  - No veo MI placa -> normal; usa /placa ver o verse-a-si-mismo: true
+  - La cajita queda un poco más ancha/estrecha -> pasa con letras raras
+    o glifos de Nexo dentro del texto (no se puede medir su ancho).
+  - Los rangos salen como :vip: -> los convierte Nexo; revisa que el
+    glifo exista en Nexo/glyphs y /nexo reload all.
+  - El chat sale con el formato de otro plugin -> ese plugin también
+    cambia el chat (EssentialsChat, etc.); quita uno de los dos.

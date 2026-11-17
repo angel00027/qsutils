@@ -1,0 +1,336 @@
+# =====================================================================
+#  CHAT - QSUtils
+# =====================================================================
+# Guía completa: plugins/qsutils/nameplates/GUIA.txt  (sección CHAT)
+#
+# Comandos:
+#   /chat            menú (canal, color, tag, anuncios)
+#   /canal [id]      cambiar de canal       /tags   elegir tag      /chatcolor   elegir color
+#   /chat admin      menú de staff: silenciar, limpiar, modo lento, anuncios, tablist, recargar
+#   /chat anuncio <id|texto>   /chat limpiar   /chat silenciar   /chat lento <seg>   /chat reload
+#
+# Textos: &colores, &#RRGGBB, MiniMessage, PlaceholderAPI, {placeholders} de qsutils
+#         ({rango} {grupo} {dinero} {ping}... lista con /placa ayuda), <icono:nombre>, <placa:id>texto</placa>
+# Después de cambiar este archivo: /chat reload
+# =====================================================================
+
+activado: true
+
+# ---------------------------------------------------------------------
+# FORMATO DEL MENSAJE
+# ---------------------------------------------------------------------
+#   {tag}      el tag que eligió el jugador (con su hover)
+#   {nombre}   el nombre (formato-nombre) con hover y click
+#   {mensaje}  lo que escribió
+#   {canal}    nombre del canal
+# Se usa el primer formato cuyo permiso tenga el jugador ('' = todos; déjalo el último).
+formatos:
+  staff:
+    permiso: 'qsutils.chat.formato.staff'
+    formato: '{tag}{rango} {nombre} &8» &b{mensaje}'
+  defecto:
+    permiso: ''
+    formato: '{tag}{rango} {nombre} &8» &f{mensaje}'
+
+formato-nombre: '&f{jugador}'
+
+# Lo que se ve al pasar el ratón por el nombre (solo Java)
+hover-nombre:
+  - '&6&l{jugador}'
+  - '&7Rango: &f{grupo}'
+  - '&7Dinero: &e{dinero}'
+  - '&7Nivel: &a{nivel}'
+  - '&7Ping: {ping_color}{ping}ms'
+  - '&7Mundo: &f{mundo}'
+  - ''
+  - '&eClick para enviarle un mensaje'
+
+# Al hacer click en el nombre. Tipos: sugerir:, ejecutar:, url:, copiar:   ('' = nada)
+click-nombre: 'sugerir:/msg {jugador} '
+
+# Pasar el ratón por el tag muestra su nombre y descripción
+hover-tag: true
+
+# @Jugador lo resalta y le suena
+menciones:
+  activado: true
+  color: '&e&l'
+  sonido: 'entity.experience_orb.pickup'
+
+# :corazon: :estrella: ... en el mensaje se vuelven iconos (permiso qsutils.chat.iconos)
+iconos-en-mensajes: true
+
+# Segundos entre mensajes (modo lento). 0 = desactivado. También desde /chat admin
+espera-segundos: 0
+
+# Líneas en blanco al limpiar el chat
+lineas-limpiar: 100
+
+# ---------------------------------------------------------------------
+# CANALES
+# ---------------------------------------------------------------------
+#   nombre / material / descripcion   cómo se ve en el menú /canal
+#   prefijo           se pone delante del formato en ese canal
+#   permiso           para entrar y verlo ('' = todos)
+#   escribir          false = en ese canal no se puede escribir
+#   escuchar-siempre  true = sus mensajes los ve todo el que tenga permiso, aunque esté en otro canal
+#   ocultar-otros     true = mientras estés aquí no ves los mensajes de los demás (solo anuncios)
+#   radio             bloques de alcance (-1 = todo el servidor)
+#   atajo             empezar el mensaje con esto lo envía a ese canal (ej.: "#hola")
+canal-por-defecto: global
+
+canales:
+  global:
+    nombre: '&a&lGlobal'
+    material: GRASS_BLOCK
+    descripcion:
+      - '&7El chat de todo el servidor.'
+    prefijo: ''
+    permiso: ''
+    escribir: true
+    escuchar-siempre: true
+    ocultar-otros: false
+    radio: -1
+  staff:
+    nombre: '&c&lStaff'
+    material: REDSTONE_BLOCK
+    descripcion:
+      - '&7Solo lo ve el staff.'
+    prefijo: '&c&lSTAFF &8| '
+    permiso: 'qsutils.chat.staff'
+    escribir: true
+    escuchar-siempre: true
+    ocultar-otros: false
+    radio: -1
+    atajo: '#'
+  aventura:
+    nombre: '&6&lAventura'
+    material: FILLED_MAP
+    descripcion:
+      - '&7Sin mensajes de jugadores:'
+      - '&7solo ves los anuncios del servidor.'
+    prefijo: ''
+    permiso: ''
+    escribir: false
+    escuchar-siempre: false
+    ocultar-otros: true
+    radio: -1
+  # Ejemplo de chat local (descomenta para usarlo)
+  # local:
+  #   nombre: '&e&lLocal'
+  #   material: CAMPFIRE
+  #   descripcion: ['&7Solo te oyen a 100 bloques.']
+  #   prefijo: '&e[L] '
+  #   permiso: ''
+  #   escribir: true
+  #   escuchar-siempre: false
+  #   radio: 100
+  #   atajo: '!'
+
+# ---------------------------------------------------------------------
+# TAGS  (iconos al lado del nombre que elige cada jugador en /tags)
+# ---------------------------------------------------------------------
+#   tag        lo que se ve en el chat (<icono:x>, <placa:id>texto</placa>, &colores, símbolos...)
+#   nombre / descripcion / material   cómo se ve en el menú
+#   permiso    '' = todos. Si no lo pones: qsutils.chat.tag.<id>   (qsutils.chat.tag.* = todos)
+# Para dar uno: /lp user <jugador> permission set qsutils.chat.tag.<id>
+tags:
+  corazon:
+    nombre: '&cCorazón'
+    tag: '<icono:corazon>'
+    material: RED_DYE
+    permiso: ''
+    descripcion: ['&7Para gente con buen corazón.']
+  estrella:
+    nombre: '&eEstrella'
+    tag: '<icono:estrella>'
+    material: NETHER_STAR
+    permiso: ''
+    descripcion: ['&7¡Brilla!']
+  flor:
+    nombre: '&dFlor'
+    tag: '<icono:flor>'
+    material: PINK_TULIP
+    permiso: ''
+    descripcion: ['&7Bonita y delicada.']
+  nota:
+    nombre: '&5Música'
+    tag: '<icono:nota>'
+    material: MUSIC_DISC_CAT
+    descripcion: ['&7Siempre con música.']
+  copo:
+    nombre: '&bCopo de nieve'
+    tag: '<icono:copo>'
+    material: SNOWBALL
+    descripcion: ['&7Frío como el hielo.']
+  fuego:
+    nombre: '&6Fuego'
+    tag: '<icono:fuego>'
+    material: BLAZE_POWDER
+    descripcion: ['&7¡Está que arde!']
+  rayo:
+    nombre: '&eRayo'
+    tag: '<icono:rayo>'
+    material: LIGHTNING_ROD
+    descripcion: ['&7Rápido como un rayo.']
+  espada:
+    nombre: '&7Guerrero'
+    tag: '<icono:espada>'
+    material: IRON_SWORD
+    descripcion: ['&7Para los que viven del PvP.']
+  escudo:
+    nombre: '&9Defensor'
+    tag: '<icono:escudo>'
+    material: SHIELD
+    descripcion: ['&7Protege a los suyos.']
+  calavera:
+    nombre: '&fCalavera'
+    tag: '<icono:calavera>'
+    material: SKELETON_SKULL
+    descripcion: ['&7Temido por todos.']
+  diamante:
+    nombre: '&bDiamante'
+    tag: '<icono:diamante>'
+    material: DIAMOND
+    descripcion: ['&7Tag de lujo.']
+  moneda:
+    nombre: '&6Millonario'
+    tag: '<icono:moneda>'
+    material: GOLD_NUGGET
+    descripcion: ['&7Al que le sobra el dinero.']
+  trofeo:
+    nombre: '&6Campeón'
+    tag: '<icono:trofeo>'
+    material: GOLD_BLOCK
+    descripcion: ['&7Ganador de eventos.']
+  corona:
+    nombre: '&6Rey'
+    tag: '<icono:corona>'
+    material: GOLDEN_HELMET
+    descripcion: ['&7Solo para la realeza.']
+  pro:
+    nombre: '&6&lPRO'
+    tag: '<placa:oro>&6&lPRO</placa>'
+    material: GOLDEN_APPLE
+    descripcion: ['&7Placa dorada.']
+  hielo:
+    nombre: '&b&lFROST'
+    tag: '<placa:hielo>&b&lFROST</placa>'
+    material: BLUE_ICE
+    descripcion: ['&7Placa de hielo.']
+  love:
+    nombre: '&d&lLOVE'
+    tag: '<placa:rosa>&d&lLOVE</placa>'
+    material: PINK_DYE
+    descripcion: ['&7Placa rosa.']
+  toxic:
+    nombre: '&a&lTOXIC'
+    tag: '<placa:verde>&a&lTOXIC</placa>'
+    material: SLIME_BALL
+    descripcion: ['&7Placa verde.']
+
+# ---------------------------------------------------------------------
+# COLORES DEL CHAT  (/chatcolor)
+# ---------------------------------------------------------------------
+#   color     &b, &#55FFFF, <gradient:#FF0000:#0000FF>, <rainbow>...
+#   permiso   '' = todos. Si no lo pones: qsutils.chat.color.<id>   (qsutils.chat.color.* = todos)
+colores:
+  blanco:
+    nombre: '&fBlanco'
+    color: '&f'
+    material: WHITE_DYE
+    permiso: ''
+  gris:
+    nombre: '&7Gris'
+    color: '&7'
+    material: LIGHT_GRAY_DYE
+    permiso: ''
+  aqua:
+    nombre: '&bAqua'
+    color: '&b'
+    material: LIGHT_BLUE_DYE
+  verde:
+    nombre: '&aVerde'
+    color: '&a'
+    material: LIME_DYE
+  amarillo:
+    nombre: '&eAmarillo'
+    color: '&e'
+    material: YELLOW_DYE
+  rosa:
+    nombre: '&dRosa'
+    color: '&d'
+    material: PINK_DYE
+  rojo:
+    nombre: '&cRojo'
+    color: '&c'
+    material: RED_DYE
+  naranja:
+    nombre: '&#FF9A3CNaranja'
+    color: '&#FF9A3C'
+    material: ORANGE_DYE
+  oro:
+    nombre: '<gradient:#FFE27A:#FF8A1F>Degradado dorado</gradient>'
+    color: '<gradient:#FFE27A:#FF8A1F>'
+    material: GOLD_INGOT
+  hielo:
+    nombre: '<gradient:#B8FFFF:#4FA3F7>Degradado hielo</gradient>'
+    color: '<gradient:#B8FFFF:#4FA3F7>'
+    material: PACKED_ICE
+  atardecer:
+    nombre: '<gradient:#FF6FB5:#FFB36F>Degradado atardecer</gradient>'
+    color: '<gradient:#FF6FB5:#FFB36F>'
+    material: SUNFLOWER
+  arcoiris:
+    nombre: '<rainbow>Arcoíris</rainbow>'
+    color: '<rainbow>'
+    material: PRISMARINE_CRYSTALS
+
+# ---------------------------------------------------------------------
+# ANUNCIOS
+# ---------------------------------------------------------------------
+#   Cada anuncio es una lista de líneas (o lineas: + permiso:).
+#   <centrar> al principio de una línea la centra.
+#   Clicks: <click:open_url:'https://...'>texto</click>, <click:run_command:'/spawn'>texto</click>
+#   Hover:  <hover:show_text:'&eHola'>texto</hover>
+#   Los jugadores pueden desactivarlos en /chat; los del canal "aventura" sí los ven.
+anuncios:
+  activado: true
+  intervalo-segundos: 300
+  aleatorio: false
+  sonido: 'block.note_block.pling'
+  # Formato de /chat anuncio <texto>
+  formato-manual: '&6&lANUNCIO &8» &f{texto}'
+  mensajes:
+    bienvenida:
+      - ''
+      - '<centrar><placa:oro>&6&l SERVIDOR </placa>'
+      - '<centrar>&f¡Gracias por jugar, &e{jugador}&f!'
+      - '<centrar>&7Hay &a{online} &7jugadores conectados.'
+      - ''
+    chat:
+      - ''
+      - '<centrar><icono:estrella> &d&lPERSONALIZA TU CHAT <icono:estrella>'
+      - '<centrar>&7Elige un tag y un color con <click:run_command:/chat><hover:show_text:"&eAbrir el menú">&e&n/chat</hover></click>'
+      - ''
+    reglas:
+      - ''
+      - '<centrar><icono:escudo> &c&lREGLAS'
+      - '<centrar>&7Nada de spam, insultos ni hacks. ¡Respeta a todos!'
+      - ''
+
+# ---------------------------------------------------------------------
+# MENSAJES
+# ---------------------------------------------------------------------
+mensajes:
+  prefijo: ''
+  canal-sin-escribir: '&cEn el canal {canal} &cno se puede escribir. Cambia de canal con &f/canal'
+  chat-silenciado: '&cEl chat está silenciado.'
+  modo-lento: '&cEspera &f{segundos}s &cpara volver a escribir.'
+  canal-cambiado: '&aAhora estás en el canal {canal}'
+  sin-permiso: '&cNo tienes permiso.'
+  recargado: '&aChat y tablist recargados.'
+  chat-limpiado: '&aEl chat fue limpiado por &f{staff}'
+  silencio-activado: '&cEl chat fue silenciado por &f{staff}'
+  silencio-desactivado: '&aEl chat vuelve a estar abierto'
+  mencion: '&e{jugador} &7te mencionó en el chat'
