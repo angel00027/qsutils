@@ -27,6 +27,7 @@ final class HoloSession {
     World world;
     Location origin;      // posición del jugador al abrir
     Vector center;        // centro del panel
+    double baseY;         // altura del centro al abrir (se sube si el panel tocaría el suelo)
     Vector right;         // eje horizontal del panel (derecha del jugador)
     Vector normal;        // normal del panel, apunta hacia el jugador
     float yaw;            // yaw de las entidades (miran al jugador)
@@ -45,6 +46,8 @@ final class HoloSession {
     HoloPreview preview;
     boolean previewPanel;
     double previewAngle;
+    double previewZoom = 1;   // botones + / - de la vista previa
+    boolean previewPaused;    // se giró a mano: deja de girar sola
 
     // Botones interactivos
     final List<Hit> hits = new ArrayList<>();

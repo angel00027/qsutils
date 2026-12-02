@@ -125,6 +125,7 @@ tienda:
 | Clave | Defecto | Qué hace |
 |---|---|---|
 | `distance` | 2.8 | Distancia del panel a los ojos |
+| `floor-margin` | 0.15 | Espacio mínimo con el suelo: si el panel es tan alto que lo tocaría, se sube solo |
 | `height-offset` | -0.15 | Subir/bajar el panel |
 | `close-distance` | 6.0 | Se cierra si te alejas más |
 | `timeout-seconds` | 120 | Cierre por inactividad |
@@ -159,11 +160,22 @@ themes:
 
 Incluidos: `naranja`, `hielo`, `morado`, `verde`, `rosa`, `rojo`.
 
+Opciones extra de un tema:
+
+| Clave | Qué hace |
+|---|---|
+| `text-shadow: false` | Texto sin sombra (se lee mucho mejor en fondos claros) |
+| `panel-texture: "ns:base"` | Fondo con textura de QSTexturs en 9 piezas: items `base_esq_si`, `_esq_sd`, `_esq_ii`, `_esq_id` (esquinas), `_borde_s`, `_borde_i`, `_borde_iz`, `_borde_de` y `_centro`. Si falta alguno, se usan los colores |
+| `panel-texture-border` | Tamaño en bloques de las esquinas y bordes de la textura (0.16) |
+| `ribbon-texture: "ns:base"` | Cinta con textura para la pestaña del título y las cabeceras de sección: `base_iz`, `_centro`, `_de` |
+
+Ejemplo: el tema de [QsWiki](QsWiki.md) (`qswiki:qsw_panel`, `qswiki:qsw_cinta`). Si los fondos se ven del revés, pon `settings.texture-flip: false`. Las texturas se guardan en caché: tras `/qst reload`, haz `/holomenu reload`.
+
 ### Opciones de un menú
 
 | Clave | Defecto | Qué hace |
 |---|---|---|
-| `theme` | default | Tema de `themes:` |
+| `theme` | default | Tema de `themes:`, o los colores directamente (`theme: {border: "#C79A3C", background: ...}`) |
 | `title` / `title-icon` / `subtitle` | | Cabecera |
 | `columns` / `rows` | 5 / 2 | Cuadrícula (botones por página = columns × rows) |
 | `scale` | 1.0 | Tamaño de todo el panel (mín. 0.3) |
@@ -176,7 +188,25 @@ Incluidos: `naranja`, `hielo`, `morado`, `verde`, `rosa`, `rojo`.
 | `bedrock-form` / `bedrock-command` | true / – | Ver [Bedrock](HoloMenu-Bedrock.md) |
 | `preview`, `preview-side`, `preview-width`, `preview-height`, `preview-gap`, `preview-offset-y` | | Panel de vista previa |
 | `stay-open` | auto | No cerrar por tiempo/distancia |
+| `sections` | | Bloques de texto con título encima de los botones (ver abajo). Con secciones, `rows` puede ser 0 |
+| `text-scale` / `text-width` | 0.36 / – | Tamaño de la letra de las secciones y ancho mínimo de la zona de texto (bloques) |
 | `buttons` | | Botones |
+
+### Secciones de texto
+
+Para wikis, reglas o información. El texto se parte en líneas solo, alineado a la izquierda. Cada sección lleva una cinta con su título (color `header` del tema).
+
+```yaml
+sections:
+  - title: "&f&lDescripción"
+    text: "Texto largo que se reparte en varias líneas según el ancho del panel."
+  - title: "&f&lEstadísticas"
+    text:
+      - "&c❤ Vida: &f1200"
+      - "&c⚔ Ataque: &f45"
+rows: 1          # botones debajo del texto (0 = ninguno)
+```
+En Bedrock, las secciones aparecen como texto del formulario.
 
 ### Opciones de un botón
 
@@ -224,6 +254,8 @@ Ver [Sistema de acciones](Acciones.md). Resumen:
 actions:
   - "[open] kits"          # otro menú dentro del panel (con Volver)
   - "[open] kit:vip"       # panel generado por una integración
+  - "[replace] wiki:e:x:1" # como [open] pero sin guardar el panel actual en el historial (pasar página)
+  - "[preview-anim] roar"  # animación del modelo de la vista previa ([preview-rotate] 45, [preview-zoom] 1.25)
   - "[back]"
   - "[next]" / "[prev]" / "[page] 2"
   - "[close]"

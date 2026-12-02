@@ -52,6 +52,8 @@ public final class NpFont {
     private static volatile Map<String, Character> icons = Map.of();
     /** Avance (px) de cada carácter de la fuente qsutils:np, para medir textos. */
     private static volatile Map<Character, Integer> advances = Map.of();
+    /** Avance (px) de glifos del resource pack en la fuente por defecto (rangos de QSTexturs, Nexo...). */
+    private static volatile Map<Character, Integer> packAdvances = Map.of();
 
     private NpFont() {
     }
@@ -180,6 +182,7 @@ public final class NpFont {
 
         boolean changed = false;
         File plugins = dataFolder.getParentFile();
+        loadPackGlyphs(plugins, log);
         // {carpeta de assets de qsutils, carpeta de sprites de bossbar} de cada pack
         java.util.List<File[]> targets = new java.util.ArrayList<>();
         File qst = new File(plugins, "QSTexturs");
@@ -210,6 +213,61 @@ public final class NpFont {
         log.info("[Nameplates] " + out.size() + " placas y " + outIcons.size() + " iconos cargados"
                 + (changed ? " (resource pack actualizado)" : ""));
         return changed;
+    }
+
+    /**
+     * Lee la fuente minecraft:default de los packs (QSTexturs, Nexo) y guarda el ancho real de cada
+     * glifo, para que las cajitas del HUD midan bien los rangos/iconos que salen en %luckperms_prefix%.
+     */
+    public static synchronized void loadPackGlyphs(File plugins, Logger log) {
+        Map<Character, Integer> adv = new HashMap<>();
+        File[] roots = {new File(plugins, "QSTexturs/generated_pack/assets"), new File(plugins, "Nexo/pack/assets")};
+        for (File assets : roots) {
+            File json = new File(assets, "minecraft/font/default.json");
+            if (!json.isFile()) continue;
+            try {
+                JsonObject font = GSON.fromJson(Files.readString(json.toPath(), StandardCharsets.UTF_8), JsonObject.class);
+                JsonArray providers = font == null ? null : font.getAsJsonArray("providers");
+                if (providers == null) continue;
+                for (var el : providers) {
+                    if (!el.isJsonObject()) continue;
+                    JsonObject p = el.getAsJsonObject();
+                    String type = p.has("type") ? p.get("type").getAsString() : "";
+                    if (type.equals("space") && p.has("advances")) {
+                        for (var e : p.getAsJsonObject("advances").entrySet()) {
+                            if (e.getKey().length() == 1) adv.putIfAbsent(e.getKey().charAt(0), (int) Math.round(e.getValue().getAsDouble()));
+                        }
+                    } else if (type.equals("bitmap") && p.has("file") && p.has("chars")) {
+                        String file = p.get("file").getAsString();
+                        int colon = file.indexOf(':');
+                        String ns = colon < 0 ? "minecraft" : file.substring(0, colon);
+                        String path = colon < 0 ? file : file.substring(colon + 1);
+                        File png = new File(assets, ns + "/textures/" + path);
+                        if (!png.isFile()) continue;
+                        BufferedImage img = ImageIO.read(png);
+                        if (img == null) continue;
+                        JsonArray rows = p.getAsJsonArray("chars");
+                        int nRows = rows.size();
+                        if (nRows == 0) continue;
+                        int height = p.has("height") ? p.get("height").getAsInt() : 8;
+                        for (int r = 0; r < nRows; r++) {
+                            String row = rows.get(r).getAsString();
+                            int[] cps = row.codePoints().toArray();
+                            if (cps.length == 0) continue;
+                            int cw = img.getWidth() / cps.length, ch = img.getHeight() / nRows;
+                            for (int k = 0; k < cps.length; k++) {
+                                if (cps[k] > 0xFFFF || cps[k] == 0 || cps[k] == ' ') continue;
+                                BufferedImage cell = img.getSubimage(k * cw, r * ch, cw, ch);
+                                adv.putIfAbsent((char) cps[k], glyphWidth(cell, height) + 1);
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                log.warning("[Nameplates] No se pudo leer " + json + ": " + e.getMessage());
+            }
+        }
+        packAdvances = Collections.unmodifiableMap(adv);
     }
 
     private static String cleanId(String s) {
@@ -348,7 +406,8 @@ public final class NpFont {
                 for (int i = 0; i < s.length(); i++) {
                     char ch = s.charAt(i);
                     if (Character.isHighSurrogate(ch)) continue;
-                    acc[0] += HoloText.charWidth(ch) + (bold ? 1 : 0);
+                    Integer pa = packAdvances.get(ch);
+                    acc[0] += pa != null ? pa : HoloText.charWidth(ch) + (bold ? 1 : 0);
                 }
             } else if (font.equals(FONT)) {
                 Map<Character, Integer> a = advances;

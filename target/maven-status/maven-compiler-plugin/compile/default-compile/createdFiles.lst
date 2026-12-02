@@ -7,6 +7,7 @@ org\qs\qsutils\ads\AdDisplay.class
 org\qs\qsutils\holomenu\integration\HoloIntegration.class
 org\qs\qsutils\util\MessageManager.class
 org\qs\qsutils\chat\ChatManager.class
+org\qs\qsutils\comandos\ComandosCommand.class
 org\qs\qsutils\action\BroadcastAction.class
 org\qs\qsutils\command\CodeAdminCommand.class
 org\qs\qsutils\api\event\HoloButtonClickEvent.class
@@ -31,6 +32,7 @@ org\qs\qsutils\scheduler\admin\SchedAdminSession$EditField.class
 org\qs\qsutils\gui\ItemStorageGUI.class
 org\qs\qsutils\holomenu\integration\KitIntegration$1.class
 org\qs\qsutils\codes\admin\CodeAdminEditGUIListener.class
+org\qs\qsutils\holomenu\ModelSize$Size.class
 org\qs\qsutils\ads\shop\data\AdImageChatSession.class
 org\qs\qsutils\holomenu\integration\JobIntegration$1Pay.class
 org\qs\qsutils\ads\gui\PosterImageEditGui.class
@@ -96,6 +98,7 @@ org\qs\qsutils\ads\gui\ButtonEditChatListener.class
 org\qs\qsutils\craft\CraftRecipe.class
 org\qs\qsutils\ads\AdWand.class
 org\qs\qsutils\holomenu\HoloMenuListener.class
+org\qs\qsutils\comandos\ComandosManager$Group.class
 org\qs\qsutils\ads\MapFactory.class
 org\qs\qsutils\discord\DiscordWebhook$1.class
 org\qs\qsutils\ads\gui\ButtonEditListener.class
@@ -106,6 +109,7 @@ org\qs\qsutils\holomenu\integration\ClanIntegration$1.class
 org\qs\qsutils\ads\shop\AdMarketGui.class
 org\qs\qsutils\codes\EventCodeManager.class
 org\qs\qsutils\command\CodeAdminTabCompleter.class
+org\qs\qsutils\holomenu\ModelSize.class
 org\qs\qsutils\codes\admin\CodeAdminSession.class
 org\qs\qsutils\holomenu\HoloMenuManager$Layout.class
 org\qs\qsutils\nameplate\BossbarManager$BarState.class
@@ -158,10 +162,13 @@ org\qs\qsutils\chat\ChatManager$Format.class
 org\qs\qsutils\elevator\ElevatorManager$ElevatorBlockDef.class
 org\qs\qsutils\api\HoloMenuAPI.class
 org\qs\qsutils\action\BossBarAction$1.class
+org\qs\qsutils\comandos\ComandosManager$ShortcutCommand.class
 org\qs\qsutils\elevator\ElevatorManager$ElevatorBlockData.class
 org\qs\qsutils\holomenu\integration\CrateIntegration.class
 org\qs\qsutils\util\ItemSerializer.class
+org\qs\qsutils\comandos\ComandosManager$Shortcut.class
 org\qs\qsutils\holomenu\HoloMegBridge$Handle.class
+org\qs\qsutils\holomenu\HoloMenu$Section.class
 org\qs\qsutils\nameplate\BossbarManager$BarDef.class
 org\qs\qsutils\codes\admin\CodeAdminSession$EditField.class
 org\qs\qsutils\ads\shop\AdBuyGui.class
@@ -219,6 +226,7 @@ org\qs\qsutils\ads\gui\CategoryGui.class
 org\qs\qsutils\streamer\gui\StreamerEditGUI.class
 org\qs\qsutils\util\HeadUtil.class
 org\qs\qsutils\chat\ChatCommand.class
+org\qs\qsutils\comandos\ComandosManager.class
 org\qs\qsutils\codes\admin\CodeAdminChatListener$1.class
 org\qs\qsutils\streamer\StreamerSetupManager.class
 org\qs\qsutils\holomenu\HoloMenu$Theme.class

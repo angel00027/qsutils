@@ -70,3 +70,7 @@
 | `qsutils.chat.tag.<id>` (`.*`) · `qsutils.chat.color.<id>` (`.*`) | op | Tags y colores de chat |
 
 Los menús 3D y sus botones pueden pedir **cualquier permiso propio** (`permission:` en el YAML).
+
+## `/comandos` (alias `/cmds`)
+
+Comandos que puede usar cada grupo, en el autocompletado y al ejecutarlos. Ver [Comandos por grupo](Comandos-por-grupo.md). Permisos: `qsutils.comandos.grupo.<grupo>`, `qsutils.comandos.bypass` (op) y `qsutils.comandos.admin` (op).

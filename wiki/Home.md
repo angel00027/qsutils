@@ -27,6 +27,8 @@
 | [Anuncios y pósters](Anuncios.md) | Carteles con imágenes en marcos, botones, tienda de anuncios |
 | [Ascensores y crafteos](Ascensores-y-Crafteos.md) | Bloques ascensor y recetas con tiempo/dinero/requisitos |
 | [Chat, tablist, placas y HUD](Chat-Placas-HUD.md) | `/chat`, `/placa`, `/qsbar`, `tablist.yml` |
+| [Comandos por grupo](Comandos-por-grupo.md) | `/comandos`, `comandos.yml`: autocompletado y bloqueo por grupo |
+| [QsWiki](QsWiki.md) | `/wiki`: wiki del servidor en menús 3D (addon) |
 
 ---
 

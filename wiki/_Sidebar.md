@@ -11,6 +11,7 @@
 - [Vistas previas (BetterModel / ModelEngine)](HoloMenu-Vistas-previas.md)
 - [Bedrock](HoloMenu-Bedrock.md)
 - [**Addons (desarrolladores)**](Desarrolladores-Addons.md)
+- [Addon QsWiki (wiki en 3D)](QsWiki.md)
 
 **Sistemas**
 - [Scheduler y Discord](Scheduler-y-Discord.md)
@@ -19,3 +20,4 @@
 - [Anuncios y pósters](Anuncios.md)
 - [Ascensores y crafteos](Ascensores-y-Crafteos.md)
 - [Chat, placas y HUD](Chat-Placas-HUD.md)
+- [Comandos por grupo](Comandos-por-grupo.md)

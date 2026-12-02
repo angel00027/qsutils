@@ -56,6 +56,8 @@ public final class HoloMenuManager {
     private static final double BORDER = 0.035;
     private static final double BTN_BORDER = 0.025;
     private static final double MIN_WIDTH = 3.0;
+    private static final double SEC_HEAD = 0.30;   // alto de la cabecera de una sección de texto
+    private static final double SEC_GAP = 0.10;    // separación entre secciones
 
     // Capas (separación hacia el jugador para evitar z-fighting)
     private static final double Z_PANEL_BORDER = 0.000;
@@ -91,6 +93,9 @@ public final class HoloMenuManager {
     private int timeoutTicks;
     private boolean sneakToClose;
     private boolean iconFlip;
+    private double floorMargin = 0.15;   // espacio mínimo entre el borde de abajo del panel y el suelo
+    private boolean textureFlip = true;   // fondos con textura: girarlos para ver su cara delantera
+    private final Map<String, java.util.Optional<ItemStack>> textureCache = new HashMap<>();
     private double heightOffset;
     private String hint;
     private String pageFormat;
@@ -145,7 +150,11 @@ public final class HoloMenuManager {
         timeoutTicks = st.getInt("timeout-seconds", 120) * 20;
         sneakToClose = st.getBoolean("sneak-to-close", true);
         iconFlip = st.getBoolean("icon-flip", false);
+        textureFlip = st.getBoolean("texture-flip", true);
+        textureCache.clear();
+        ModelSize.clear();
         heightOffset = st.getDouble("height-offset", -0.15);
+        floorMargin = st.getDouble("floor-margin", 0.15);
         hint = st.getString("hint", "&7Mira un botón y haz &fclic&7 · &fagáchate&7 para salir");
         pageFormat = st.getString("page-format", "&7Página &f{page}&7/&f{pages}");
         dotActive = st.getString("dot-active", "&#FF9A2E●");
@@ -239,12 +248,18 @@ public final class HoloMenuManager {
     public HoloMenu parseMenu(String id, ConfigurationSection s) {
         HoloMenu m = new HoloMenu();
         m.id = id.toLowerCase();
-        m.theme = themes.getOrDefault(s.getString("theme", "default").toLowerCase(), new HoloMenu.Theme());
+        if (s.isConfigurationSection("theme")) {
+            m.theme = HoloMenu.Theme.parse(s.getConfigurationSection("theme")); // colores en el propio menú
+        } else {
+            m.theme = themes.getOrDefault(s.getString("theme", "default").toLowerCase(), new HoloMenu.Theme());
+        }
+        parseSections(m, s);
         m.title = s.getString("title", m.title);
         m.titleIcon = HoloIcon.parse(s, "title-icon");
         m.subtitle = s.getString("subtitle", "");
         m.columns = Math.max(1, s.getInt("columns", 5));
-        m.rows = Math.max(1, s.getInt("rows", 2));
+        // con secciones de texto se permite rows: 0 (sin botones)
+        m.rows = Math.max(m.sections.isEmpty() ? 1 : 0, s.getInt("rows", m.sections.isEmpty() ? 2 : 0));
         m.scale = Math.max(0.3, s.getDouble("scale", 1.0));
         m.distance = s.getDouble("distance", -1);
         m.permission = s.getString("permission");
@@ -262,6 +277,7 @@ public final class HoloMenuManager {
         m.previewGap = s.getDouble("preview-gap", pvGap);
         m.previewOffsetY = s.getDouble("preview-offset-y", pvOffsetY);
         m.stayOpen = s.contains("stay-open") ? s.getBoolean("stay-open") : null;
+        m.previewControls = s.getBoolean("preview-controls", false);
 
         ConfigurationSection bs = s.getConfigurationSection("buttons");
         if (bs != null) {
@@ -271,6 +287,76 @@ public final class HoloMenuManager {
             }
         }
         return m;
+    }
+
+    /**
+     * sections:
+     *   - title: "Descripción"
+     *     text: "Texto largo..."      (o una lista de líneas)
+     * También vale como sección con claves (sections: { desc: { title: ..., text: ... } }).
+     */
+    private static void parseSections(HoloMenu m, ConfigurationSection s) {
+        m.textScale = s.getDouble("text-scale", m.textScale);
+        m.textWidth = s.getDouble("text-width", m.textWidth);
+        if (s.isList("sections")) {
+            for (Map<?, ?> map : s.getMapList("sections")) {
+                Object t = map.get("title"), x = map.get("text");
+                m.sections.add(new HoloMenu.Section(t == null ? "" : String.valueOf(t), joinText(x)));
+            }
+        } else if (s.isConfigurationSection("sections")) {
+            ConfigurationSection ss = s.getConfigurationSection("sections");
+            for (String k : ss.getKeys(false)) {
+                ConfigurationSection one = ss.getConfigurationSection(k);
+                if (one == null) continue;
+                Object x = one.isList("text") ? one.getStringList("text") : one.getString("text", "");
+                m.sections.add(new HoloMenu.Section(one.getString("title", ""), joinText(x)));
+            }
+        }
+    }
+
+    private static String joinText(Object x) {
+        if (x == null) return "";
+        if (x instanceof List<?> l) {
+            StringBuilder sb = new StringBuilder();
+            for (Object o : l) {
+                if (sb.length() > 0) sb.append('\n');
+                sb.append(o);
+            }
+            return sb.toString();
+        }
+        return String.valueOf(x);
+    }
+
+    /** Parte un texto (con códigos de color) en líneas que quepan en maxWidth bloques a esa escala. */
+    static String wrap(String raw, double maxWidth, double scale) {
+        if (raw == null || raw.isEmpty()) return "";
+        StringBuilder out = new StringBuilder();
+        String[] paragraphs = raw.split("\n", -1);
+        for (int pi = 0; pi < paragraphs.length; pi++) {
+            if (pi > 0) out.append('\n');
+            String[] words = paragraphs[pi].split(" ");
+            double lineW = 0;
+            boolean first = true;
+            for (String w : words) {
+                double ww = HoloText.estimateWidth(stripCodes(w), false) * scale;
+                double space = first ? 0 : 0.1 * scale; // espacio = 4 px
+                if (!first && lineW + space + ww > maxWidth) {
+                    out.append('\n');
+                    lineW = 0;
+                    space = 0;
+                } else if (!first) {
+                    out.append(' ');
+                }
+                out.append(w);
+                lineW += space + ww;
+                first = false;
+            }
+        }
+        return out.toString();
+    }
+
+    private static String stripCodes(String s) {
+        return s.replaceAll("(?i)[&§]#[0-9a-f]{6}|(?i)[&§][0-9a-fk-or]|<[^>]{1,40}>", "");
     }
 
     // =====================================================================
@@ -426,8 +512,8 @@ public final class HoloMenuManager {
             if (raw == null || raw.isBlank()) continue;
             String a = raw.trim();
             String low = a.toLowerCase();
-            if (low.startsWith("[open]")) {
-                open(p, HoloText.placeholders(a.substring(6).trim(), p));
+            if (low.startsWith("[open]") || low.startsWith("[replace]")) {
+                open(p, HoloText.placeholders(a.substring(a.indexOf(']') + 1).trim(), p));
             } else if (low.equals("[close]") || low.equals("[back]") || low.equals("[next]")
                     || low.equals("[prev]") || low.startsWith("[page]") || low.equals("[refresh]")) {
                 // sin menú abierto no hacen nada
@@ -576,6 +662,7 @@ public final class HoloMenuManager {
         }
         forward.normalize();
         s.center = eye.toVector().add(forward.clone().multiply(dist)).add(new Vector(0, heightOffset, 0));
+        s.baseY = s.center.getY();
         s.normal = forward.clone().multiply(-1);
         s.right = new Vector(-forward.getZ(), 0, forward.getX()); // forward x up
         s.yaw = Location.normalizeYaw((float) Math.toDegrees(Math.atan2(-s.normal.getX(), s.normal.getZ())));
@@ -696,10 +783,70 @@ public final class HoloMenuManager {
                 t.text(comp);
                 t.setBackgroundColor(TRANSPARENT);
                 t.setDefaultBackground(false);
-                t.setShadowed(true);
+                t.setShadowed(s.menu.theme.shadow);
                 t.setAlignment(TextDisplay.TextAlignment.CENTER);
                 t.setLineWidth(2000);
             });
+        }
+
+        /** Texto alineado a la izquierda empezando en uLeft (sin encoger). */
+        TextDisplay textLeft(double uLeft, double v, double d, String raw, double scale, int delay) {
+            Component comp = HoloText.parse(raw, s.player);
+            double w = HoloText.estimateWidth(HoloText.plain(raw, s.player), false) * scale;
+            Transformation fin = textTransform(raw, s.player, scale, 0);
+            return spawn(TextDisplay.class, at(uLeft + w / 2, v, d), fin, delay, t -> {
+                t.text(comp);
+                t.setBackgroundColor(TRANSPARENT);
+                t.setDefaultBackground(false);
+                t.setShadowed(s.menu.theme.shadow);
+                t.setAlignment(TextDisplay.TextAlignment.LEFT);
+                t.setLineWidth(2000);
+            });
+        }
+
+        /** Item de QSTexturs estirado a w x h (pieza de un fondo con textura), mirando al jugador. */
+        void sprite(double u, double v, double d, ItemStack stack, double w, double h, int delay) {
+            Quaternionf rot = textureFlip ? new Quaternionf(new AxisAngle4f((float) Math.PI, 0, 1, 0)) : new Quaternionf();
+            Transformation fin = new Transformation(new Vector3f(), rot,
+                    new Vector3f((float) w, (float) h, 0.04f), new Quaternionf());
+            spawn(ItemDisplay.class, at(u, v, d), fin, delay, i -> {
+                i.setItemStack(stack);
+                i.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.GUI);
+            });
+        }
+
+        /** Fondo de 9 piezas (esquinas fijas, bordes y centro estirados). false si falta alguna textura. */
+        boolean nine(String base, double u, double v, double w, double h, double d, double border, int delay) {
+            if (base == null) return false;
+            String[] suf = {"_esq_si", "_borde_s", "_esq_sd", "_borde_iz", "_centro", "_borde_de", "_esq_ii", "_borde_i", "_esq_id"};
+            ItemStack[] it = new ItemStack[9];
+            for (int i = 0; i < 9; i++) {
+                it[i] = texture(base + suf[i]);
+                if (it[i] == null) return false;
+            }
+            double b = Math.min(border, Math.min(w, h) / 3);
+            double[] xs = {u - w / 2 + b / 2, u, u + w / 2 - b / 2}, ws = {b, w - 2 * b, b};
+            double[] ys = {v + h / 2 - b / 2, v, v - h / 2 + b / 2}, hs = {b, h - 2 * b, b};
+            for (int r = 0; r < 3; r++) {
+                for (int c = 0; c < 3; c++) {
+                    // las piezas se solapan un poco para que no se vean rendijas
+                    double ow = c == 1 ? 0.004 : 0, oh = r == 1 ? 0.004 : 0;
+                    sprite(xs[c], ys[r], d + (r == 1 && c == 1 ? 0 : 0.0015), it[r * 3 + c], ws[c] + ow, hs[r] + oh, delay);
+                }
+            }
+            return true;
+        }
+
+        /** Cinta de 3 piezas (punta izquierda, centro estirado, punta derecha). false si falta alguna textura. */
+        boolean ribbon(String base, double u, double v, double w, double h, double d, int delay) {
+            if (base == null) return false;
+            ItemStack l = texture(base + "_iz"), m = texture(base + "_centro"), r = texture(base + "_de");
+            if (l == null || m == null || r == null) return false;
+            double e = Math.min(h * 0.7, w / 3);
+            sprite(u - w / 2 + e / 2, v, d + 0.0015, l, e, h, delay);
+            sprite(u, v, d, m, w - 2 * e + 0.004, h, delay);
+            sprite(u + w / 2 - e / 2, v, d + 0.0015, r, e, h, delay);
+            return true;
         }
 
         ItemDisplay item(double u, double v, double d, ItemStack stack, double size, int delay) {
@@ -728,6 +875,12 @@ public final class HoloMenuManager {
         }
     }
 
+    /** Item de QSTexturs para un fondo con textura (en caché; null si no existe). */
+    private ItemStack texture(String id) {
+        return textureCache.computeIfAbsent(id, k -> java.util.Optional.ofNullable(
+                org.qs.qsutils.util.QsTexturs.enabled() ? org.qs.qsutils.util.QsTexturs.item(k) : null)).orElse(null);
+    }
+
     private Transformation iconTransform(double size, double forward) {
         Quaternionf rot = iconFlip
                 ? new Quaternionf(new AxisAngle4f((float) Math.PI, 0, 1, 0))
@@ -743,17 +896,31 @@ public final class HoloMenuManager {
     }
 
     private record Layout(double s, double gridW, double gridH, double pw, double ph,
-                          double cell, double gap, double pad) {
+                          double cell, double gap, double pad, double textH, List<String> wrapped) {
     }
 
     private Layout layout(HoloMenu m) {
         double s = m.scale;
         double cell = CELL * s, gap = GAP * s, pad = PAD * s;
         double gridW = m.columns * cell + (m.columns - 1) * gap;
-        double gridH = m.rows * cell + (m.rows - 1) * gap;
+        double gridH = m.rows > 0 ? m.rows * cell + (m.rows - 1) * gap : 0;
         double pw = Math.max(gridW + 2 * pad, MIN_WIDTH * s);
-        double ph = pad + SUB_H * s + gridH + gap + FOOT_H * s + pad;
-        return new Layout(s, gridW, gridH, pw, ph, cell, gap, pad);
+        if (m.textWidth > 0) pw = Math.max(pw, m.textWidth * s + 2 * pad);
+        double textH = 0;
+        List<String> wrapped = new ArrayList<>();
+        if (!m.sections.isEmpty()) {
+            double ts = m.textScale * s, areaW = pw - 2 * pad - 0.1 * s;
+            for (HoloMenu.Section sec : m.sections) {
+                if (sec.title != null && !sec.title.isBlank()) textH += SEC_HEAD * s + 0.06 * s;
+                String w = wrap(sec.text, areaW, ts);
+                wrapped.add(w);
+                if (!w.isEmpty()) textH += w.split("\n", -1).length * 0.25 * ts;
+                textH += SEC_GAP * s;
+            }
+            textH -= SEC_GAP * s;
+        }
+        double ph = pad + SUB_H * s + textH + (textH > 0 && m.rows > 0 ? gap : 0) + gridH + gap + FOOT_H * s + pad;
+        return new Layout(s, gridW, gridH, pw, ph, cell, gap, pad, textH, wrapped);
     }
 
     private void buildAll(HoloSession s, boolean animate) {
@@ -780,14 +947,22 @@ public final class HoloMenuManager {
         s.page = Math.max(0, Math.min(s.page, s.pages.size() - 1));
 
         Layout L = layout(m);
+        // Que el panel (ni el de vista previa) se meta en el suelo: si es muy alto, se sube
+        double halfDown = L.ph() / 2 + BORDER * L.s();
+        if (m.previewHeight > 0) {
+            halfDown = Math.max(halfDown, m.previewHeight * L.s() / 2 + BORDER * L.s() - m.previewOffsetY * L.s());
+        }
+        s.center.setY(Math.max(s.baseY, s.origin.getY() + floorMargin + halfDown));
         HoloMenu.Theme t = m.theme;
         Builder b = new Builder(s, s.staticEntities, animate);
         double sc = L.s;
         double bd = BORDER * sc;
 
         // Panel principal (borde + fondo)
-        b.rect(0, 0, L.pw + 2 * bd, L.ph + 2 * bd, Z_PANEL_BORDER, t.border, t.corner * sc * 1.6, 0);
-        b.rect(0, 0, L.pw, L.ph, Z_PANEL, t.background, t.corner * sc, 0);
+        if (!b.nine(t.panelTexture, 0, 0, L.pw + 2 * bd, L.ph + 2 * bd, Z_PANEL, t.panelBorder * sc, 0)) {
+            b.rect(0, 0, L.pw + 2 * bd, L.ph + 2 * bd, Z_PANEL_BORDER, t.border, t.corner * sc * 1.6, 0);
+            b.rect(0, 0, L.pw, L.ph, Z_PANEL, t.background, t.corner * sc, 0);
+        }
 
         // Pestaña del título
         String titlePlain = HoloText.plain(m.title, s.player);
@@ -798,8 +973,10 @@ public final class HoloMenuManager {
         double headW = Math.min(L.pw - 0.2 * sc, Math.max(L.pw * 0.45, titleW + iconW + 0.45 * sc));
         double headH = HEAD_H * sc;
         double headV = L.ph / 2 + headH / 2 - 0.02 * sc;
-        b.rect(0, headV, headW + 2 * bd, headH + 2 * bd, Z_HEAD_BORDER, t.border, t.corner * sc * 1.4, 1);
-        b.rect(0, headV, headW, headH, Z_HEAD, t.header, t.corner * sc, 1);
+        if (!b.ribbon(t.ribbonTexture, 0, headV, headW + 2 * bd + 0.3 * sc, headH + 2 * bd, Z_HEAD, 1)) {
+            b.rect(0, headV, headW + 2 * bd, headH + 2 * bd, Z_HEAD_BORDER, t.border, t.corner * sc * 1.4, 1);
+            b.rect(0, headV, headW, headH, Z_HEAD, t.header, t.corner * sc, 1);
+        }
         double titleU = iconW / 2;
         b.text(titleU, headV, Z_TEXT, m.title, titleScale, headW - iconW - 0.2 * sc, 2);
         if (m.titleIcon != null) {
@@ -811,6 +988,37 @@ public final class HoloMenuManager {
         if (m.subtitle != null && !m.subtitle.isBlank()) {
             double subV = L.ph / 2 - L.pad - SUB_H * sc / 2;
             b.text(0, subV, Z_TEXT, m.subtitle, 0.75 * sc, L.pw - 0.3 * sc, 2);
+        }
+
+        // Secciones de texto (cabecera + cuerpo alineado a la izquierda)
+        if (!m.sections.isEmpty()) {
+            double y = L.ph / 2 - L.pad - SUB_H * sc;
+            double areaW = L.pw - 2 * L.pad - 0.1 * sc;
+            double left = -areaW / 2;
+            double ts = m.textScale * sc;
+            for (int i = 0; i < m.sections.size(); i++) {
+                HoloMenu.Section sec = m.sections.get(i);
+                if (sec.title != null && !sec.title.isBlank()) {
+                    double hh = SEC_HEAD * sc, hs = 0.55 * sc;
+                    boolean sb = sec.title.contains("&l") || sec.title.contains("<b");
+                    double tw = Math.min(areaW, HoloText.estimateWidth(HoloText.plain(sec.title, s.player), sb) * hs + 0.6 * sc);
+                    if (!b.ribbon(t.ribbonTexture, 0, y - hh / 2, tw + 2 * bd + 0.3 * sc, hh + 2 * bd, Z_HEAD, 2)) {
+                        b.rect(0, y - hh / 2, tw + 2 * bd, hh + 2 * bd, Z_HEAD_BORDER, t.border, t.corner * sc, 2);
+                        b.rect(0, y - hh / 2, tw, hh, Z_HEAD, t.header, t.corner * sc * 0.8, 2);
+                    }
+                    b.text(0, y - hh / 2, Z_TEXT, sec.title, hs, tw - 0.1 * sc, 2);
+                    y -= hh + 0.06 * sc;
+                }
+                String body = L.wrapped().get(i);
+                if (!body.isEmpty()) {
+                    int lines = body.split("\n", -1).length;
+                    double h = lines * 0.25 * ts;
+                    String raw = labelText(body, false, t);
+                    b.textLeft(left, y - h / 2, Z_TEXT, raw, ts, 3);
+                    y -= h;
+                }
+                y -= SEC_GAP * sc;
+            }
         }
         b.startAnimations();
 
@@ -826,6 +1034,8 @@ public final class HoloMenuManager {
             }
             s.previewMenu = m;
             s.previewPanel = panel;
+            s.previewZoom = 1;
+            s.previewPaused = false;
             buildPreview(s, first, animate);
         }
 
@@ -870,8 +1080,10 @@ public final class HoloMenuManager {
         double pv0 = m.previewOffsetY * sc;
         Builder b = new Builder(s, s.previewEntities, animate);
 
-        b.rect(pu, pv0, w + 2 * bd, h + 2 * bd, Z_PANEL_BORDER, t.border, t.corner * sc * 1.6, 0);
-        b.rect(pu, pv0, w, h, Z_PANEL, t.background, t.corner * sc, 0);
+        if (!b.nine(t.panelTexture, pu, pv0, w + 2 * bd, h + 2 * bd, Z_PANEL, t.panelBorder * sc, 0)) {
+            b.rect(pu, pv0, w + 2 * bd, h + 2 * bd, Z_PANEL_BORDER, t.border, t.corner * sc * 1.6, 0);
+            b.rect(pu, pv0, w, h, Z_PANEL, t.background, t.corner * sc, 0);
+        }
 
         double top = pv0 + h / 2 - L.pad, bottom = pv0 - h / 2 + L.pad;
         if (pv != null) {
@@ -892,7 +1104,11 @@ public final class HoloMenuManager {
             if (pv.entity != null) {
                 error = spawnMob(s, b, pv, pu, bottom, areaW, areaH, sc);
             } else if (pv.model != null && !pv.model.isBlank()) {
-                error = spawnModel(s, b, pv, pu, bottom, areaH, sc);
+                error = spawnModel(s, b, pv, pu, bottom, areaW, areaH, sc);
+            } else if (pv.item != null) {
+                double size = Math.min(areaW, areaH) * 0.75 * pv.scale * s.previewZoom;
+                b.item(pu + pv.offsetX * sc, bottom + areaH / 2 + pv.offsetY * sc, Z_ICON,
+                        pv.item.build(s.player), size, 2);
             }
             if (error != null) b.text(pu, (top + bottom) / 2, Z_TEXT, error, 0.4 * sc, w - 0.2 * sc, 2);
         }
@@ -1030,16 +1246,31 @@ public final class HoloMenuManager {
     }
 
     private String spawnModel(HoloSession s, Builder b, HoloPreview pv, double pu, double feetV,
-                              double areaH, double sc) {
+                              double areaW, double areaH, double sc) {
         String engine = modelEngine(pv);
         if (!engine.equals("bettermodel") && !engine.equals("modelengine")) return "&c" + engine;
-        Location loc = b.at(pu + pv.offsetX * sc, feetV + (0.02 + pv.offsetY) * sc, (0.45 + pv.offsetZ) * sc);
-        loc.setYaw(s.yaw + (float) pv.yaw);
         try {
             double maxH = pv.fit ? areaH * 0.9 : Double.MAX_VALUE;
+            double userScale = pv.scale;
+            // Con el .bbmodel se mide el modelo entero (alas, cola...) y se ajusta por alto y por ancho
+            ModelSize.Size size = pv.fit ? ModelSize.of(pv.model) : null;
+            if (size != null && size.height() > 0.05) {
+                double fit = Math.min(areaH * 0.9 / size.height(), areaW * 1.1 / Math.max(0.05, size.width()));
+                userScale = Math.min(1.0, fit) * pv.scale;
+                maxH = Double.MAX_VALUE;
+            }
+            userScale *= s.previewZoom;
+            // centrado en vertical dentro del hueco (si cabe); offset-y lo mueve a mano
+            double lift = 0;
+            if (size != null) {
+                double modelH = size.height() * userScale;
+                if (modelH < areaH) lift = (areaH - modelH) / 2;
+            }
+            Location loc = b.at(pu + pv.offsetX * sc, feetV + lift + (0.02 + pv.offsetY) * sc, (0.45 + pv.offsetZ) * sc);
+            loc.setYaw(s.yaw + (float) pv.yaw);
             Object tracker = engine.equals("modelengine")
-                    ? HoloMegBridge.spawn(s.player, loc, pv.model, pv.animation, maxH, pv.scale)
-                    : HoloModelBridge.spawn(s.player, loc, pv.model, pv.animation, maxH, pv.scale);
+                    ? HoloMegBridge.spawn(s.player, loc, pv.model, pv.animation, maxH, userScale)
+                    : HoloModelBridge.spawn(s.player, loc, pv.model, pv.animation, maxH, userScale);
             if (tracker == null) return "&cModelo no encontrado\n&7" + pv.model;
             s.previewModel = tracker;
             s.previewLoc = loc;
@@ -1096,13 +1327,21 @@ public final class HoloMenuManager {
             if (s.previewMob.getFireTicks() > 0) s.previewMob.setFireTicks(0);
         }
         double rotate = Double.isNaN(pv.rotate) ? pvRotate : pv.rotate;
-        if (rotate == 0) return;
+        if (rotate == 0 || s.previewPaused) return;
         s.previewAngle = (s.previewAngle + rotate) % 360;
+        if (s.previewMob == null && now % 2 != 0) return;
+        applyPreviewYaw(s);
+    }
+
+    /** Aplica previewAngle al mob / modelo de la vista previa. */
+    private void applyPreviewYaw(HoloSession s) {
+        HoloPreview pv = s.preview;
+        if (pv == null || s.previewLoc == null) return;
         float yaw = Location.normalizeYaw(s.yaw + (float) (pv.yaw + s.previewAngle));
         if (s.previewMob != null) {
             s.previewMob.setRotation(yaw, 0);
             if (s.previewMob instanceof org.bukkit.entity.LivingEntity le) le.setBodyYaw(yaw);
-        } else if (s.previewModel != null && now % 2 == 0) {
+        } else if (s.previewModel != null) {
             Location loc = s.previewLoc.clone();
             loc.setYaw(yaw);
             try {
@@ -1130,7 +1369,7 @@ public final class HoloMenuManager {
         Builder b = new Builder(s, s.dynamicEntities, animate);
 
         // ---------------- Rejilla de botones ----------------
-        double gridTop = L.ph / 2 - L.pad - SUB_H * sc;
+        double gridTop = L.ph / 2 - L.pad - SUB_H * sc - (L.textH() > 0 ? L.textH() + L.gap : 0);
         double gridLeft = -L.gridW / 2;
         List<HoloMenu.Button> buttons = s.pages.isEmpty() ? List.of() : s.pages.get(s.page);
         int i = 0;
@@ -1203,8 +1442,70 @@ public final class HoloMenuManager {
         HoloSession.Hit close = button(b, s, cu, footV, sideW, footH, null, 1,
                 compact ? closeLabelShort : closeLabel, false, "&7Cerrar el menú", fd, false);
         close.system = "close";
+        previewControls(s, b, L);
 
         b.startAnimations();
+    }
+
+    // ---------------- Vista previa: animación, giro y zoom ----------------
+
+    private void playPreviewAnimation(HoloSession s, String anim) {
+        boolean ok = false;
+        try {
+            if (s.previewModel instanceof HoloMegBridge.Handle h) ok = HoloMegBridge.playOnce(h, anim);
+            else if (s.previewModel != null) ok = HoloModelBridge.playOnce(s.previewModel, anim);
+        } catch (Throwable ignored) {
+        }
+        if (!ok) s.player.sendActionBar(HoloText.parse("&7Este modelo no tiene la animación &f" + anim, s.player));
+    }
+
+    private void rotatePreview(HoloSession s, double degrees) {
+        s.previewPaused = true;
+        s.previewAngle = (s.previewAngle + degrees) % 360;
+        applyPreviewYaw(s);
+    }
+
+    private void zoomPreview(HoloSession s, double factor) {
+        if (s.preview == null) return;
+        double z = Math.max(0.3, Math.min(3.0, s.previewZoom * factor));
+        if (z == s.previewZoom) return;
+        s.previewZoom = z;
+        double angle = s.previewAngle;
+        buildPreview(s, s.preview, false);
+        s.previewAngle = angle;
+        applyPreviewYaw(s);
+    }
+
+    private static double parseDouble(String t, double def) {
+        try {
+            return Double.parseDouble(t.trim());
+        } catch (Exception e) {
+            return def;
+        }
+    }
+
+    /** Botones ◀ ▶ + - en el lado interior del panel de vista previa (preview-controls: true). */
+    private void previewControls(HoloSession s, Builder b, Layout L) {
+        HoloMenu m = s.menu;
+        HoloPreview pv = s.preview;
+        if (!m.previewControls || !s.previewPanel || pv == null
+                || (pv.model == null && pv.entity == null && pv.item == null)) return;
+        double sc = L.s();
+        double bd = BORDER * sc;
+        double w = m.previewWidth * sc, h = m.previewHeight > 0 ? m.previewHeight * sc : L.ph();
+        double side = m.previewRight ? 1 : -1;
+        double pu = side * (L.pw() / 2 + 2 * bd + m.previewGap * sc + w / 2);
+        double pv0 = m.previewOffsetY * sc;
+        double bw = 0.24 * sc, gap = 0.05 * sc;
+        double u = pu - side * (w / 2 - L.pad() * 0.7 - bw / 2);
+        double top = pv0 + h / 2 - L.pad() - bw / 2;
+        String[][] ctl = {{"pv-rotl", "◀", "&7Girar"}, {"pv-rotr", "▶", "&7Girar"},
+                {"pv-zin", "+", "&7Acercar"}, {"pv-zout", "-", "&7Alejar"}};
+        for (int i = 0; i < ctl.length; i++) {
+            if (pv.item != null && pv.model == null && pv.entity == null && i < 2) continue; // un item no gira
+            HoloSession.Hit hit = button(b, s, u, top - i * (bw + gap), bw, bw, null, 1, ctl[i][1], false, ctl[i][2], 3, false);
+            hit.system = ctl[i][0];
+        }
     }
 
     private String buildDots(int page, int pages) {
@@ -1504,6 +1805,10 @@ public final class HoloMenuManager {
                 case "next" -> changePage(s, s.page + 1);
                 case "back" -> back(s);
                 case "close" -> close(p, true);
+                case "pv-rotl" -> rotatePreview(s, -45);
+                case "pv-rotr" -> rotatePreview(s, 45);
+                case "pv-zin" -> zoomPreview(s, 1.25);
+                case "pv-zout" -> zoomPreview(s, 0.8);
                 default -> {
                 }
             }
@@ -1587,6 +1892,15 @@ public final class HoloMenuManager {
                 back(s);
             } else if (low.startsWith("[open]")) {
                 openInside(s, HoloText.placeholders(a.substring(6).trim(), p), true);
+            } else if (low.startsWith("[preview-anim]")) {
+                playPreviewAnimation(s, a.substring(14).trim());
+            } else if (low.startsWith("[preview-rotate]")) {
+                rotatePreview(s, parseDouble(a.substring(16).trim(), 45));
+            } else if (low.startsWith("[preview-zoom]")) {
+                zoomPreview(s, parseDouble(a.substring(14).trim(), 1.25));
+            } else if (low.startsWith("[replace]")) {
+                // como [open] pero sin guardar el panel actual en el historial (pasar de página en una wiki)
+                openInside(s, HoloText.placeholders(a.substring(9).trim(), p), false);
             } else if (low.equals("[refresh]")) {
                 refreshLive(s);
             } else if (!runIntegrationAction(p, a)) {

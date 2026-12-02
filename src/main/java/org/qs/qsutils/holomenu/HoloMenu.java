@@ -35,6 +35,24 @@ public final class HoloMenu {
     public double previewGap = 0.10;            // separación con el menú
     public double previewOffsetY;               // subir / bajar el panel de vista previa
     public Boolean stayOpen;                    // no cerrar por tiempo ni por alejarse (null => automático)
+    public boolean previewControls;             // botones girar / acercar en el panel de vista previa
+    /** Bloques de texto con título (wiki, reglas, info) que se dibujan encima de los botones. */
+    public final List<Section> sections = new ArrayList<>();
+    public double textScale = 0.36;             // tamaño del texto de las secciones
+    public double textWidth = -1;               // ancho mínimo del texto en bloques (-1 = el del panel)
+
+    /** Sección de texto: cabecera (opcional) + cuerpo; el cuerpo se parte en líneas solo. */
+    public static final class Section {
+        public String title = "";
+        public String text = "";
+
+        public Section() { }
+
+        public Section(String title, String text) {
+            this.title = title == null ? "" : title;
+            this.text = text == null ? "" : text;
+        }
+    }
 
     public int perPage() {
         return Math.max(1, columns * rows);
@@ -185,6 +203,15 @@ public final class HoloMenu {
         public String text = "&f";
         public String footerText = "&7";
         public double corner = 0.05;
+        public boolean shadow = true;       // sombra del texto (false = se lee mejor en fondos claros)
+        /**
+         * Fondo con textura (items de QSTexturs, p. ej. "qswiki:qsw_panel"): se le añaden los sufijos
+         * _esq_si/_esq_sd/_esq_ii/_esq_id (esquinas), _borde_s/_borde_i/_borde_iz/_borde_de y _centro.
+         */
+        public String panelTexture;
+        public double panelBorder = 0.16;   // tamaño de esquinas y bordes de la textura (bloques)
+        /** Cinta con textura para la pestaña del título y las secciones: sufijos _iz, _centro, _de. */
+        public String ribbonTexture;
         /** nombre en "themes:" (null = tema por defecto) */
         public String name;
 
@@ -202,7 +229,15 @@ public final class HoloMenu {
             t.text = s.getString("text", "&f");
             t.footerText = s.getString("footer-text", "&7");
             t.corner = s.getDouble("corner", 0.05);
+            t.shadow = s.getBoolean("text-shadow", true);
+            t.panelTexture = blank(s.getString("panel-texture"));
+            t.panelBorder = s.getDouble("panel-texture-border", 0.16);
+            t.ribbonTexture = blank(s.getString("ribbon-texture"));
             return t;
+        }
+
+        private static String blank(String s) {
+            return s == null || s.isBlank() ? null : s.trim();
         }
 
         /** "#RRGGBB" o "#AARRGGBB". */

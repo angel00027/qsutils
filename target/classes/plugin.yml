@@ -83,8 +83,18 @@ commands:
   canal:
     description: Cambiar de canal de chat
     aliases: [channel, ch]
+  comandos:
+    description: Comandos que puedes usar (y admin del bloqueador por grupos)
+    usage: /comandos [ver <jugador>|grupos|reload]
+    aliases: [cmds]
 
 permissions:
+  qsutils.comandos.bypass:
+    description: Ve y usa todos los comandos (ignora los grupos de comandos.yml)
+    default: op
+  qsutils.comandos.admin:
+    description: /comandos ver, grupos y reload
+    default: op
   qsutils.chat.admin:
     description: Menú de staff del chat, limpiar, silenciar, anuncios, recargar
     default: op

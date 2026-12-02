@@ -135,6 +135,11 @@ public final class Qsutils extends JavaPlugin {
     private org.qs.qsutils.nameplate.BossbarManager bossbarManager;
     private org.qs.qsutils.chat.ChatManager chatManager;
     private org.qs.qsutils.chat.TabManager tabManager;
+    private org.qs.qsutils.comandos.ComandosManager comandosManager;
+
+    public org.qs.qsutils.comandos.ComandosManager getComandosManager() {
+        return comandosManager;
+    }
 
     public org.qs.qsutils.nameplate.NameplateManager getNameplateManager() {
         return nameplateManager;
@@ -469,6 +474,20 @@ public final class Qsutils extends JavaPlugin {
             }
         } catch (Throwable e) {
             getLogger().severe("Error iniciando chat/tablist: " + e);
+        }
+
+        // Comandos por grupo: autocompletado + bloqueo (comandos.yml)
+        try {
+            comandosManager = new org.qs.qsutils.comandos.ComandosManager(this);
+            comandosManager.load();
+            getServer().getPluginManager().registerEvents(comandosManager, this);
+            if (getCommand("comandos") != null) {
+                org.qs.qsutils.comandos.ComandosCommand cc = new org.qs.qsutils.comandos.ComandosCommand(comandosManager);
+                getCommand("comandos").setExecutor(cc);
+                getCommand("comandos").setTabCompleter(cc);
+            }
+        } catch (Throwable e) {
+            getLogger().severe("Error iniciando comandos por grupo: " + e);
         }
         getServer().getPluginManager().registerEvents(new ButtonEditListener(this), this);
         getServer().getPluginManager().registerEvents(new ButtonEditChatListener(this), this);

@@ -16,6 +16,8 @@ preview: ZOMBIE            # mob vanilla
 preview: "forestpets_owl"  # modelo: se busca en BetterModel y, si no está, en ModelEngine
 preview: "meg:dragon"      # forzar ModelEngine   (también "modelengine:dragon")
 preview: "bm:forestpets_owl"  # forzar BetterModel (también "bettermodel:...")
+preview:
+  item: DIAMOND_SWORD     # un item grande (admite "qstexturs:id"), sin mob ni modelo
 
 preview:
   entity: ALLAY            # o  model: "dragon"
@@ -48,6 +50,8 @@ Valores por defecto en `settings.preview` (incluye `max-distance`: con vista pre
 | **BetterModel** | `DummyTracker` (`HoloModelBridge`) | `tracker.spawn(player)` |
 | **ModelEngine R4** | `Dummy` + `ModeledEntity` + `ActiveModel` (`HoloMegBridge`) | `setDetectingPlayers(false)` + `setForceViewing(player, true)` |
 
+Con `fit: true` el tamaño se calcula leyendo el `.bbmodel` (en `BetterModel/models` o `ModelEngine/blueprints`): se mide el modelo entero, alas y cola incluidas, y se ajusta al alto y al ancho que barre al girar. Si no encuentra el archivo, usa la altura del hitbox. Para verlo más grande, sube `scale`.
+
 Con `engine: auto`: si BetterModel está activo y tiene ese modelo se usa BetterModel; si no, ModelEngine. El tamaño se ajusta al hueco usando la altura del modelo (en ModelEngine, la del *hitbox* principal del blueprint).
 
 Los mobs de vista previa no reciben daño, no arden, no son objetivo de otros mobs y no se pueden clicar.
@@ -59,3 +63,11 @@ Los mobs de vista previa no reciben daño, no arden, no son objetivo de otros mo
 ```
 
 Hace aparecer un instante cada mob/modelo en el spawn del mundo principal y dice si funciona, su tamaño, escala, animación y qué motor usa (o modelos parecidos si escribiste mal el nombre).
+
+## Animar, girar y acercar
+
+- `preview-controls: true` en el menú añade botones **◀ ▶ + −** en el lado interior del panel de vista previa.
+- Acciones para tus propios botones:
+  - `[preview-anim] attack` reproduce una vez esa animación del modelo (BetterModel o ModelEngine).
+  - `[preview-rotate] 45` gira el modelo; deja de girar solo.
+  - `[preview-zoom] 1.25` lo acerca o aleja (×0.3 a ×3).

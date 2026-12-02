@@ -139,7 +139,7 @@ final class BedrockForms {
         List<Entry> entries = new ArrayList<>();
         SimpleForm.Builder f = SimpleForm.builder()
                 .title(marker + themeMarker(m.theme) + "§r" + pct(legacy(m.title, p)))
-                .content(m.subtitle == null ? "" : pct(legacy(m.subtitle, p)));
+                .content(formContent(m, p));
 
         for (HoloMenu.Button b : pinned) {
             boolean ok = HoloMenuManager.allowed(p, b.permission);
@@ -355,6 +355,17 @@ final class BedrockForms {
                 break;
             }
             sb.append(c);
+        }
+        return sb.toString();
+    }
+
+    /** Subtítulo + secciones de texto (wiki, reglas...) para el formulario de Bedrock. */
+    private String formContent(HoloMenu m, Player p) {
+        StringBuilder sb = new StringBuilder(m.subtitle == null ? "" : pct(legacy(m.subtitle, p)));
+        for (HoloMenu.Section sec : m.sections) {
+            if (sb.length() > 0) sb.append("\n\n");
+            if (sec.title != null && !sec.title.isBlank()) sb.append("§l").append(pct(legacy(sec.title, p))).append("§r\n");
+            sb.append(pct(legacy(sec.text, p)));
         }
         return sb.toString();
     }

@@ -30,6 +30,7 @@ public final class HoloPreview {
 
     public EntityType entity;
     public String model;
+    public HoloIcon item;                    // item grande (wiki de items) en vez de mob / modelo
     public String animation;
     /** auto | bettermodel | modelengine */
     public String engine = "auto";
@@ -51,6 +52,7 @@ public final class HoloPreview {
             ConfigurationSection s = parent.getConfigurationSection(key);
             p.entity = entity(s.getString("entity"));
             p.model = s.getString("model");
+            p.item = HoloIcon.parse(s, "item");
             p.animation = s.getString("animation");
             p.engine = s.getString("engine", "auto").toLowerCase();
             p.scale = Math.max(0.05, s.getDouble("scale", 1.0));

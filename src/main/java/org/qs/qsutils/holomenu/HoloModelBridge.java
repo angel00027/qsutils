@@ -74,6 +74,12 @@ final class HoloModelBridge {
         }
     }
 
+    /** Reproduce una animación una vez (luego vuelve a la que tenía). */
+    static boolean playOnce(Object tracker, String animation) {
+        return ((DummyTracker) tracker).animate(animation,
+                kr.toxicity.model.api.animation.AnimationModifier.DEFAULT_WITH_PLAY_ONCE);
+    }
+
     static void move(Object tracker, Location loc) {
         ((DummyTracker) tracker).location(BukkitAdapter.adapt(loc));
     }

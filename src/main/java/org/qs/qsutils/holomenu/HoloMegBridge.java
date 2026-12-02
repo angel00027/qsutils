@@ -81,6 +81,17 @@ final class HoloMegBridge {
                 + ", " + animInfo + ", animaciones " + bp.getAnimations().keySet();
     }
 
+    /** Reproduce una animación una vez en todos los modelos de la entidad. */
+    static boolean playOnce(Handle h, String animation) {
+        boolean ok = false;
+        for (ActiveModel am : ((ModeledEntity) h.modeled).getModels().values()) {
+            if (!am.getBlueprint().getAnimations().containsKey(animation)) continue;
+            am.getAnimationHandler().playAnimation(animation, 0.1, 0.2, 1.0, true);
+            ok = true;
+        }
+        return ok;
+    }
+
     static void move(Handle h, Location loc) {
         Dummy<?> d = (Dummy<?>) h.dummy;
         d.setLocation(loc);

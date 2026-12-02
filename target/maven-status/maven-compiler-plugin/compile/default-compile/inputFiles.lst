@@ -76,6 +76,8 @@ C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\codes\ad
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\codes\admin\CodeCodeListHolder.java
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\codes\EventCodeData.java
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\codes\EventCodeManager.java
+C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\comandos\ComandosCommand.java
+C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\comandos\ComandosManager.java
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\command\AdminStreamerCommand.java
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\command\AdminStreamerTabCompleter.java
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\command\CodeAdminCommand.java
@@ -127,6 +129,7 @@ C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\holomenu
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\holomenu\integration\PetIntegration.java
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\holomenu\integration\ProtectionIntegration.java
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\holomenu\integration\RewardIntegration.java
+C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\holomenu\ModelSize.java
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\item\ItemManager.java
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\item\ItemStorageManager.java
 C:\Users\ANGEL\Documents\proyectos\qsutils\src\main\java\org\qs\qsutils\listener\ItemStorageGUIListener.java
